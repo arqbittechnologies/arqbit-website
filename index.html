@@ -1,0 +1,1934 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ArQbit Technologies Pvt. Ltd.</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+
+    <style>
+        :root {
+            --bg-base: #fafafa;
+            --bg-alt: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --accent-blue: #2563eb;
+            --accent-cyan: #06b6d4;
+            --divider: rgba(0, 0, 0, 0.1);
+
+            --font-heading: 'Space Grotesk', sans-serif;
+            --font-body: 'Outfit', sans-serif;
+
+            --nav-height: 90px;
+            --section-pad: 8rem 5%;
+            --trans-fast: 0.3s ease;
+            --trans-slow: 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+            --spring-bounce: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            --spring-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            width: 100%;
+            max-width: 100vw;
+            overflow-x: hidden;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-base);
+            color: var(--text-main);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Typography */
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            line-height: 1.1;
+            color: var(--text-main);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: color var(--trans-fast), transform 0.3s var(--spring-bounce);
+        }
+
+        p {
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .text-accent {
+            color: var(--accent-blue);
+        }
+
+        /* Layout & Sections */
+        .section {
+            padding: var(--section-pad);
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .section-alt {
+            background-color: var(--bg-alt);
+        }
+
+        .section-header {
+            margin-bottom: 5rem;
+        }
+
+        .section-header h2 {
+            font-size: clamp(3rem, 6vw, 4.5rem);
+            letter-spacing: -2px;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 1.3rem;
+            max-width: 700px;
+        }
+
+        .editorial-text {
+            font-size: clamp(1.3rem, 3vw, 2rem);
+            line-height: 1.5;
+            font-weight: 300;
+            max-width: 1100px;
+            color: var(--text-main);
+            margin-bottom: 2rem;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: var(--nav-height);
+            z-index: 1000;
+            background: rgba(250, 250, 250, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--divider);
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-container a:not(.btn) {
+            position: relative;
+        }
+
+        .nav-container a:not(.btn)::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: var(--accent-blue);
+            transition: width 0.3s var(--spring-smooth);
+        }
+
+        .nav-container a:not(.btn):hover::after {
+            width: 100%;
+        }
+
+        .nav-btn {
+            padding: 0.8rem 1.8rem;
+            font-size: 0.8rem;
+        }
+
+        .brand {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            color: var(--text-main);
+            line-height: 1;
+        }
+
+        .brand-subtitle {
+            font-size: 0.65rem;
+            color: var(--accent-blue);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-top: 4px;
+            font-weight: 600;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.2rem 2.5rem;
+            border-radius: 9999px;
+            font-weight: 600;
+            font-family: var(--font-heading);
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            transition: background-color 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), transform 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+            border: none;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            will-change: transform;
+        }
+
+        .btn-primary {
+            background: var(--text-main);
+            color: var(--bg-base);
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-blue);
+            color: white;
+            transform: translateY(-1px) scale(1.02);
+            box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0) scale(0.97);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-main);
+            border: 1px solid var(--divider);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent-blue);
+            color: var(--accent-blue);
+            transform: translateY(-1px) scale(1.02);
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+        }
+
+        .btn-secondary:active {
+            transform: translateY(0) scale(0.97);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100svh;
+            display: flex;
+            align-items: center;
+            padding: calc(var(--nav-height) + 2rem) 5% 2rem;
+            position: relative;
+            background: var(--bg-alt);
+        }
+
+        .hero-content {
+            max-width: 1000px;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: clamp(3.5rem, 8vw, 7rem);
+            letter-spacing: -3px;
+            margin-bottom: 2rem;
+        }
+
+        .hero p {
+            font-size: clamp(1.2rem, 3vw, 1.5rem);
+            color: var(--text-muted);
+            max-width: 700px;
+            margin-bottom: 3rem;
+            font-weight: 300;
+        }
+
+        /* Grids & Layouts */
+        .split-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 4rem;
+        }
+
+        .minimal-block {
+            border-top: 2px solid var(--text-main);
+            padding-top: 2rem;
+        }
+
+        .minimal-block h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Numbered List for Domains */
+        .numbered-item {
+            display: flex;
+            gap: 3rem;
+            padding: 4rem 0;
+            border-bottom: 1px solid var(--divider);
+            align-items: flex-start;
+        }
+
+        .numbered-item:first-child {
+            border-top: 1px solid var(--divider);
+        }
+
+        .number-huge {
+            font-family: var(--font-heading);
+            font-size: clamp(5rem, 10vw, 10rem);
+            line-height: 0.8;
+            color: var(--divider);
+            font-weight: 800;
+            min-width: 150px;
+            letter-spacing: -5px;
+        }
+
+        .numbered-content h3 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            letter-spacing: -1px;
+        }
+
+        /* Ed-Tech Timeline */
+        .timeline-container {
+            border-left: 2px solid var(--divider);
+            padding-left: 3rem;
+            margin-top: 3rem;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-bottom: 4rem;
+        }
+
+        .timeline-item:last-child {
+            padding-bottom: 0;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -3.35rem;
+            /* center on border */
+            top: 0.5rem;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--text-main);
+            transition: all var(--trans-fast);
+        }
+
+        .timeline-year {
+            font-family: var(--font-heading);
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .timeline-flow {
+            font-weight: 500;
+            font-size: 1.4rem;
+            color: var(--text-main);
+        }
+
+        .timeline-flow span {
+            color: var(--accent-blue);
+            margin: 0 0.5rem;
+            font-weight: 700;
+        }
+
+        /* Process Flow */
+        .process-flow {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .process-node {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .process-arrow {
+            color: var(--accent-blue);
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        /* Table */
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+            margin-top: 3rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th,
+        td {
+            padding: 2rem 1rem;
+            border-bottom: 1px solid var(--divider);
+        }
+
+        th {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+            border-bottom: 2px solid var(--text-main);
+        }
+
+        tr:last-child td {
+            border-bottom: 1px solid var(--text-main);
+        }
+
+        /* Profiles */
+        .profile-block {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .profile-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: #f1f5f9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-heading);
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+
+        .profile-name {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .profile-role {
+            color: var(--accent-blue);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        /* Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity var(--trans-slow), transform var(--trans-slow);
+            will-change: opacity, transform;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Contact Section */
+        .contact-grid {
+            display: flex;
+            justify-content: space-between;
+            gap: 6rem;
+            align-items: flex-start;
+        }
+
+        .contact-grid>* {
+            flex: 1;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 3rem;
+        }
+
+        .contact-info-block {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .contact-info-block h4 {
+            font-family: var(--font-heading);
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .contact-info-block a,
+        .contact-info-block span {
+            font-size: 1.5rem;
+            font-weight: 500;
+            color: var(--text-main);
+            display: inline-block;
+            transition: transform 0.4s var(--spring-bounce), color 0.3s var(--spring-smooth);
+            will-change: transform;
+        }
+
+        .contact-info-block a:hover {
+            color: var(--accent-blue);
+            transform: translateX(8px);
+        }
+
+        .contact-info-block a:active {
+            transform: translateX(2px) scale(0.98);
+        }
+
+        .contact-form-container {
+            background: var(--bg-alt);
+            padding: 4rem;
+            border-radius: 24px;
+            border: 1px solid transparent;
+            box-shadow: 0 2px 8px rgba(11, 20, 26, 0.04);
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease;
+            will-change: transform;
+        }
+
+        .contact-form-container:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px -4px rgba(11, 20, 26, 0.08), 0 4px 12px rgba(0, 0, 0, 0.04);
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: 1.2rem;
+            border: 1px solid transparent;
+            background: #f0f2f5;
+            font-family: var(--font-body);
+            font-size: 1.1rem;
+            color: var(--text-main);
+            transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+            border-radius: 16px;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            background: #ffffff;
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+        }
+
+        .btn-block {
+            width: 100%;
+            margin-top: 1rem;
+        }
+
+        .form-help-text {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            text-align: center;
+            margin-top: 1.5rem;
+        }
+
+        /* Footer */
+        .main-footer {
+            background-color: var(--text-main);
+            color: var(--bg-alt);
+            padding: 5rem 5% 3rem;
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 4rem;
+        }
+
+        .footer-grid {
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            text-align: left;
+        }
+
+        .footer-brand {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .footer-brand .logo {
+            color: var(--bg-alt);
+        }
+
+        .footer-brand p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 1rem;
+            margin-top: 0.5rem;
+            margin-bottom: 0;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            align-items: flex-start;
+        }
+
+        .footer-links h4,
+        .footer-social-wrapper h4 {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-links a {
+            color: var(--bg-alt);
+            font-size: 1.1rem;
+            display: inline-block;
+            transition: color 0.3s var(--spring-smooth), transform 0.4s var(--spring-bounce);
+            will-change: transform;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-blue);
+            transform: translateX(5px);
+        }
+
+        .footer-social-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .footer-socials {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--bg-alt);
+            transition: transform 0.4s var(--spring-bounce), background-color 0.3s var(--spring-smooth);
+            will-change: transform;
+        }
+
+        .social-link:hover {
+            background: var(--accent-blue);
+            transform: translateY(-4px) scale(1.05);
+            color: white;
+        }
+
+        .social-link svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .footer-copy {
+            width: 100%;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.9rem;
+            text-align: center;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .split-layout {
+                grid-template-columns: 1fr;
+                gap: 4rem;
+            }
+
+            .contact-grid {
+                flex-direction: column;
+                gap: 4rem;
+            }
+
+            .numbered-item {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .section {
+                padding: 5rem 5%;
+            }
+
+            .hero h1 {
+                font-size: clamp(2.5rem, 10vw, 4rem);
+            }
+
+            .nav-btn {
+                padding: 0.6rem 1.2rem;
+                font-size: 0.75rem;
+            }
+
+            .logo {
+                font-size: 1.4rem;
+            }
+
+            .brand-subtitle {
+                font-size: 0.5rem;
+                letter-spacing: 1px;
+            }
+
+            .process-flow {
+                flex-direction: column;
+                align-items: center;
+                gap: 1rem;
+            }
+
+            .process-arrow {
+                transform: rotate(90deg);
+                margin: 0.5rem 0;
+                display: block;
+            }
+
+            /* Mobile Table */
+            table,
+            thead,
+            tbody,
+            th,
+            td,
+            tr {
+                display: block;
+            }
+
+            thead tr {
+                position: absolute;
+                top: -9999px;
+                left: -9999px;
+            }
+
+            tr {
+                border-bottom: 2px solid var(--text-main);
+                padding: 2rem 0;
+            }
+
+            tr:last-child {
+                border-bottom: none;
+            }
+
+            td {
+                border: none;
+                padding: 0.5rem 0 0.5rem 40%;
+                position: relative;
+            }
+
+            td::before {
+                position: absolute;
+                left: 0;
+                top: 0.5rem;
+                width: 35%;
+                font-family: var(--font-heading);
+                font-weight: 700;
+                font-size: 0.85rem;
+                color: var(--text-muted);
+                text-transform: uppercase;
+            }
+
+            td:nth-of-type(1)::before {
+                content: "Program";
+            }
+
+            td:nth-of-type(2)::before {
+                content: "Classes";
+            }
+
+            td:nth-of-type(3)::before {
+                content: "Key Learning";
+            }
+
+            td:nth-of-type(4)::before {
+                content: "Key Build";
+            }
+
+            td:nth-of-type(5)::before {
+                content: "Outcome";
+            }
+
+            .contact-form-container {
+                padding: 2rem;
+                width: 100%;
+                max-width: 600px;
+                align-self: center;
+            }
+        }
+    
+    </style>
+<!-- New Technology Areas Subsection -->
+        <style>
+            .tech-area-section {
+                margin: 5rem 0 6rem 0;
+                padding-top: 3rem;
+                border-top: 1px solid var(--divider);
+            }
+
+            .tech-area-header {
+                margin-bottom: 3rem;
+                text-align: left;
+            }
+
+            .tech-area-header h3 {
+                font-size: 2.5rem;
+                margin-bottom: 1rem;
+            }
+
+            .tech-area-header p {
+                color: var(--text-muted);
+                font-size: 1.15rem;
+            }
+
+            .tech-area-flex-container {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 2rem;
+            }
+
+            .tech-area-card {
+                flex: 0 1 calc(25% - 1.5rem);
+                min-width: 220px;
+                max-width: 300px;
+                background: var(--bg-alt);
+                border: 1px solid var(--divider);
+                border-radius: 12px;
+                padding: 2.5rem 1.5rem;
+                text-align: center;
+                transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: flex-start;
+            }
+
+            .tech-area-card:hover {
+                transform: translateY(-5px);
+                border-color: var(--accent-cyan);
+                box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            }
+
+            .tech-area-icon {
+                width: 70px;
+                height: 70px;
+                margin-bottom: 1.5rem;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .tech-area-icon svg {
+                width: 100%;
+                height: 100%;
+            }
+
+            .tech-area-title {
+                font-family: var(--font-heading);
+                font-size: 1.2rem;
+                font-weight: 600;
+                color: var(--text-main);
+                margin: 0;
+                line-height: 1.3;
+            }
+
+            @media (max-width: 1024px) {
+                .tech-area-card {
+                    flex: 0 1 calc(33.333% - 1.35rem);
+                }
+            }
+
+            @media (max-width: 768px) {
+                .tech-area-card {
+                    flex: 0 1 calc(50% - 1rem);
+                }
+            }
+
+            @media (max-width: 480px) {
+                .tech-area-card {
+                    flex: 0 1 100%;
+                    max-width: 100%;
+                }
+            }
+        
+    </style>
+
+<style>
+
+</style>
+</head>
+
+<body>
+<!-- SVG Defs for Icons -->
+        <svg height="0" style="position:absolute; width:0; height:0; overflow:hidden;" width="0">
+            <defs>
+                <linearGradient id="blueGrad" x1="0%" x2="100%" y1="0%" y2="100%">
+                    <stop offset="0%" stop-color="#2563eb"></stop>
+                    <stop offset="100%" stop-color="#06b6d4"></stop>
+                </linearGradient>
+                <linearGradient id="lightGrad" x1="0%" x2="100%" y1="0%" y2="100%">
+                    <stop offset="0%" stop-color="#eff6ff"></stop>
+                    <stop offset="100%" stop-color="#cffafe"></stop>
+                </linearGradient>
+                <filter height="140%" id="shadow" width="140%" x="-20%" y="-20%">
+                    <feDropShadow dx="0" dy="8" flood-color="#0f172a" flood-opacity="0.1" stdDeviation="12"></feDropShadow>
+                </filter>
+                <filter height="140%" id="glow" width="140%" x="-20%" y="-20%">
+                    <feGaussianBlur result="blur" stdDeviation="8"></feGaussianBlur>
+                    <feComposite in="SourceGraphic" in2="blur" operator="over"></feComposite>
+                </filter>
+            </defs>
+        </svg>
+
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="brand">
+                <span class="logo">ArQbit</span>
+                <span class="brand-subtitle">Technologies Pvt. Ltd.</span>
+            </a>
+            <a href="#contact" class="btn btn-primary nav-btn">Contact Us</a>
+        </div>
+    </nav>
+
+    <!-- 01 HERO / COMING SOON -->
+    <header class="hero">
+        <div class="hero-content reveal">
+            <h1>Engineering the Future of Computing</h1>
+            <p>ArQbit Technologies is an ecosystem for the technologies of tomorrow, uniting education, research,
+                engineering, and industry to turn ideas into high-impact solutions.</p>
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 3rem;">
+                <a href="#core-areas" class="btn btn-primary">Explore Innovation</a>
+                <a href="#about" class="btn btn-secondary">Learn More</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 02 HOME / COMPANY INTRODUCTION -->
+    <section class="section reveal" id="about">
+        <div class="section-header">
+            <h2>Welcome to ArQbit</h2>
+        </div>
+        <div class="editorial-text">
+            We are building more than just a technology company. Our goal at ArQbit is to create an ecosystem for the
+            technologies of tomorrow. We bring together education, research, engineering, and industry to turn new ideas
+            into real solutions, scalable products, and skilled talent ready for the future.
+        </div>
+        <p style="max-width: 900px;">Our platform covers areas like Quantum AI, AI/ML, Blockchain, Semiconductor
+            Technology, Robotics, and Sustainable Engineering. Here, students learn by doing, researchers focus on
+            meaningful innovation, and industry partners turn challenges into opportunities.</p>
+        <p style="max-width: 900px;">For investors and strategic partners, ArQbit is a link between India's growing tech
+            talent and the next wave of high-impact innovation. We help turn knowledge into skills, skills into
+            products, and products into sustainable growth.</p>
+    </section>
+
+    <!-- 03 CORE AREAS -->
+    <section class="section section-alt" id="core-areas">
+        <div class="section-header reveal">
+            <h2>Core Areas</h2>
+            <p>Innovating across deep-tech sectors to build real-world solutions.</p>
+           <div class="tech-area-flex-container">
+                <div class="tech-area-card">
+                    <div class="tech-area-icon">
+                        <svg class="tech-svg" height="100%" viewBox="0 0 200 200" width="100%">
+                            <!-- Quantum Orbitals -->
+<ellipse cx="100" cy="100" fill="none" filter="url(#shadow)" rx="75" ry="30" stroke="url(#blueGrad)" stroke-width="4" transform="rotate(30, 100, 100)"></ellipse>
+<ellipse cx="100" cy="100" fill="none" rx="75" ry="30" stroke="#06b6d4" stroke-dasharray="10 5" stroke-width="4" transform="rotate(-30, 100, 100)"></ellipse>
+<ellipse cx="100" cy="100" fill="none" rx="75" ry="30" stroke="url(#lightGrad)" stroke-width="4" transform="rotate(90, 100, 100)"></ellipse>
+<!-- Qubit Core -->
+<circle cx="100" cy="100" fill="url(#blueGrad)" filter="url(#glow)" r="16"></circle>
+<circle cx="100" cy="100" fill="#ffffff" r="6"></circle>
+<!-- Particles -->
+<circle cx="165" cy="62" fill="#06b6d4" filter="url(#glow)" r="5"></circle>
+<circle cx="35" cy="138" fill="#06b6d4" filter="url(#glow)" r="5"></circle>
+<circle cx="100" cy="25" fill="#2563eb" filter="url(#glow)" r="5"></circle>
+                        </svg>
+                    </div>
+                    <h4 class="tech-area-title">Quantum Computing</h4>
+                </div>
+                <div class="tech-area-card">
+                    <div class="tech-area-icon">
+                        <svg class="tech-svg" height="100%" viewBox="0 0 200 200" width="100%">
+                            <!-- Brain / Neural Network Outline -->
+<path d="M100,25 C50,25 30,65 35,110 C40,155 70,170 100,170 C130,170 160,155 165,110 C170,65 150,25 100,25 Z" fill="none" opacity="0.6" stroke="url(#lightGrad)" stroke-width="4"></path>
+<!-- Central AI Node -->
+<circle cx="100" cy="100" fill="url(#blueGrad)" filter="url(#glow)" r="12"></circle>
+<!-- Left nodes & connections -->
+<circle cx="65" cy="80" fill="#06b6d4" r="6"></circle>
+<circle cx="70" cy="120" fill="#06b6d4" r="6"></circle>
+<line stroke="#06b6d4" stroke-width="3" x1="100" x2="65" y1="100" y2="80"></line>
+<line stroke="#06b6d4" stroke-width="3" x1="100" x2="70" y1="100" y2="120"></line>
+<line stroke="#06b6d4" stroke-dasharray="4 4" stroke-width="2" x1="65" x2="70" y1="80" y2="120"></line>
+<!-- Right nodes & connections -->
+<circle cx="135" cy="80" fill="#2563eb" r="6"></circle>
+<circle cx="130" cy="120" fill="#2563eb" r="6"></circle>
+<line stroke="#2563eb" stroke-width="3" x1="100" x2="135" y1="100" y2="80"></line>
+<line stroke="#2563eb" stroke-width="3" x1="100" x2="130" y1="100" y2="120"></line>
+<line stroke="#2563eb" stroke-dasharray="4 4" stroke-width="2" x1="135" x2="130" y1="80" y2="120"></line>
+<!-- Top & Bottom nodes -->
+<circle cx="100" cy="55" fill="#ffffff" filter="url(#glow)" r="6"></circle>
+<circle cx="100" cy="145" fill="#ffffff" filter="url(#glow)" r="6"></circle>
+<line stroke="#ffffff" stroke-width="3" x1="100" x2="100" y1="100" y2="55"></line>
+<line stroke="#ffffff" stroke-width="3" x1="100" x2="100" y1="100" y2="145"></line>
+<!-- Python Snake Elements -->
+<path d="M55,40 Q100,5 145,40" fill="none" stroke="#06b6d4" stroke-linecap="round" stroke-width="6"></path>
+<path d="M55,160 Q100,195 145,160" fill="none" stroke="#2563eb" stroke-linecap="round" stroke-width="6"></path>
+                        </svg>
+                    </div>
+                    <h4 class="tech-area-title">AI / ML</h4>
+                </div>
+                <div class="tech-area-card">
+                    <div class="tech-area-icon">
+                        <svg class="tech-svg" height="100%" viewBox="0 0 200 200" width="100%">
+                            <!-- Links -->
+<line stroke="url(#blueGrad)" stroke-width="6" x1="60" x2="100" y1="80" y2="120"></line>
+<line stroke="url(#blueGrad)" stroke-width="6" x1="140" x2="100" y1="80" y2="120"></line>
+<!-- Block 1 (Left) -->
+<rect fill="url(#lightGrad)" filter="url(#shadow)" height="40" rx="6" stroke="#2563eb" stroke-width="3" width="40" x="40" y="50"></rect>
+<line stroke="#06b6d4" stroke-linecap="round" stroke-width="2" x1="45" x2="75" y1="60" y2="60"></line>
+<line stroke="#06b6d4" stroke-linecap="round" stroke-width="2" x1="45" x2="65" y1="70" y2="70"></line>
+<!-- Block 2 (Right) -->
+<rect fill="url(#lightGrad)" filter="url(#shadow)" height="40" rx="6" stroke="#2563eb" stroke-width="3" width="40" x="120" y="50"></rect>
+<line stroke="#06b6d4" stroke-linecap="round" stroke-width="2" x1="125" x2="155" y1="60" y2="60"></line>
+<line stroke="#06b6d4" stroke-linecap="round" stroke-width="2" x1="125" x2="145" y1="70" y2="70"></line>
+<!-- Block 3 (Bottom) -->
+<rect fill="url(#blueGrad)" filter="url(#glow)" height="40" rx="6" stroke="#ffffff" stroke-width="2" width="40" x="80" y="110"></rect>
+<circle cx="100" cy="130" fill="#ffffff" r="8"></circle>
+<!-- Lock in center of bottom block -->
+<path d="M96,128 v-2 a4,4 0 0,1 8,0 v2 h1 v5 h-10 v-5 h1 z" fill="#06b6d4"></path>
+<!-- Nodes -->
+<circle cx="60" cy="90" fill="#06b6d4" r="6"></circle>
+<circle cx="140" cy="90" fill="#06b6d4" r="6"></circle>
+<circle cx="100" cy="110" fill="#ffffff" r="8" stroke="#2563eb" stroke-width="3"></circle>
+                        </svg>
+                    </div>
+                    <h4 class="tech-area-title">Blockchain</h4>
+                </div>
+                <div class="tech-area-card">
+                    <div class="tech-area-icon">
+                        <svg class="tech-svg" height="100%" viewBox="0 0 200 200" width="100%">
+                            <rect fill="url(#lightGrad)" filter="url(#shadow)" height="120" rx="15" width="120" x="40" y="40"></rect>
+<path class="trace" d="M40,60 L20,60 M40,80 L20,80 M40,100 L20,100 M40,120 L20,120 M40,140 L20,140" stroke="#06b6d4" stroke-linecap="round" stroke-width="3"></path>
+<path class="trace" d="M160,60 L180,60 M160,80 L180,80 M160,100 L180,100 M160,120 L180,120 M160,140 L180,140" stroke="#06b6d4" stroke-linecap="round" stroke-width="3"></path>
+<path class="trace" d="M60,40 L60,20 M80,40 L80,20 M100,40 L100,20 M120,40 L120,20 M140,40 L140,20" stroke="#06b6d4" stroke-linecap="round" stroke-width="3"></path>
+<path class="trace" d="M60,160 L60,180 M80,160 L80,180 M100,160 L100,180 M120,160 L120,180 M140,160 L140,180" stroke="#06b6d4" stroke-linecap="round" stroke-width="3"></path>
+<rect class="chip" fill="url(#blueGrad)" filter="url(#shadow)" height="60" rx="8" width="60" x="70" y="70"></rect>
+<rect fill="#ffffff" height="40" opacity="0.2" rx="4" width="40" x="80" y="80"></rect>
+<circle class="chip-core" cx="100" cy="100" fill="#ffffff" filter="url(#glow)" r="10"></circle>
+                        </svg>
+                    </div>
+                    <h4 class="tech-area-title">Semiconductor Technology</h4>
+                </div>
+                <div class="tech-area-card">
+                    <div class="tech-area-icon">
+                        <svg class="tech-svg" height="100%" viewBox="0 0 200 200" width="100%">
+                            <!-- Antenna -->
+<line stroke="url(#blueGrad)" stroke-linecap="round" stroke-width="4" x1="100" x2="100" y1="40" y2="20"></line>
+<circle cx="100" cy="15" fill="#06b6d4" filter="url(#glow)" r="5"></circle>
+<!-- Head Base -->
+<rect fill="url(#lightGrad)" filter="url(#shadow)" height="90" rx="20" stroke="#2563eb" stroke-width="4" width="100" x="50" y="40"></rect>
+<!-- Ears -->
+<rect fill="url(#blueGrad)" height="30" rx="5" width="15" x="35" y="70"></rect>
+<rect fill="url(#blueGrad)" height="30" rx="5" width="15" x="150" y="70"></rect>
+<!-- Screen/Visor -->
+<rect fill="#0f172a" height="35" rx="8" width="70" x="65" y="60"></rect>
+<!-- Glowing Eyes -->
+<circle cx="85" cy="77" fill="#06b6d4" filter="url(#glow)" r="6"></circle>
+<circle cx="115" cy="77" fill="#06b6d4" filter="url(#glow)" r="6"></circle>
+<!-- Mouth Lines -->
+<line stroke="#2563eb" stroke-linecap="round" stroke-width="3" x1="80" x2="120" y1="110" y2="110"></line>
+<line stroke="#06b6d4" stroke-linecap="round" stroke-width="3" x1="85" x2="115" y1="118" y2="118"></line>
+<!-- Neck -->
+<rect fill="#cbd5e1" height="25" stroke="#2563eb" stroke-width="3" width="30" x="85" y="130"></rect>
+<line stroke="#2563eb" stroke-width="2" x1="85" x2="115" y1="140" y2="140"></line>
+<line stroke="#2563eb" stroke-width="2" x1="85" x2="115" y1="148" y2="148"></line>
+<!-- Shoulders base -->
+<path d="M50,180 Q100,150 150,180" fill="none" stroke="url(#blueGrad)" stroke-linecap="round" stroke-width="8"></path>
+                        </svg>
+                    </div>
+                    <h4 class="tech-area-title">Robotics</h4>
+                </div>
+                <div class="tech-area-card">
+                    <div class="tech-area-icon">
+                        <svg class="tech-svg" height="100%" viewBox="0 0 200 200" width="100%">
+                            <path d="M30,100 L170,100 M100,30 L100,170" opacity="0.3" stroke="url(#lightGrad)" stroke-dasharray="4,4" stroke-width="1"></path>
+<circle cx="100" cy="100" fill="none" opacity="0.15" r="70" stroke="url(#blueGrad)" stroke-dasharray="8,4" stroke-width="1"></circle>
+<line filter="url(#shadow)" stroke="url(#blueGrad)" stroke-linecap="round" stroke-width="5" x1="60" x2="140" y1="60" y2="140"></line>
+<line filter="url(#shadow)" stroke="url(#blueGrad)" stroke-linecap="round" stroke-width="5" x1="140" x2="60" y1="60" y2="140"></line>
+<circle cx="70" cy="70" fill="#ffffff" r="3"></circle>
+<circle cx="130" cy="70" fill="#ffffff" r="3"></circle>
+<circle cx="70" cy="130" fill="#ffffff" r="3"></circle>
+<circle cx="130" cy="130" fill="#ffffff" r="3"></circle>
+<circle cx="55" cy="55" fill="none" r="16" stroke="#2563eb" stroke-width="2"></circle>
+<circle cx="145" cy="55" fill="none" r="16" stroke="#2563eb" stroke-width="2"></circle>
+<circle cx="55" cy="145" fill="none" r="16" stroke="#2563eb" stroke-width="2"></circle>
+<circle cx="145" cy="145" fill="none" r="16" stroke="#2563eb" stroke-width="2"></circle>
+<circle cx="55" cy="55" fill="#0f172a" r="6" stroke="#06b6d4" stroke-width="1.5"></circle>
+<circle cx="145" cy="55" fill="#0f172a" r="6" stroke="#06b6d4" stroke-width="1.5"></circle>
+<circle cx="55" cy="145" fill="#0f172a" r="6" stroke="#06b6d4" stroke-width="1.5"></circle>
+<circle cx="145" cy="145" fill="#0f172a" r="6" stroke="#06b6d4" stroke-width="1.5"></circle>
+<ellipse class="prop" cx="55" cy="55" fill="url(#lightGrad)" opacity="0.9" rx="20" ry="5" stroke="#06b6d4" stroke-width="1" style="transform-origin: 55px 55px;"></ellipse>
+<ellipse class="prop" cx="145" cy="55" fill="url(#lightGrad)" opacity="0.9" rx="20" ry="5" stroke="#06b6d4" stroke-width="1" style="transform-origin: 145px 55px;"></ellipse>
+<ellipse class="prop" cx="55" cy="145" fill="url(#lightGrad)" opacity="0.9" rx="20" ry="5" stroke="#06b6d4" stroke-width="1" style="transform-origin: 55px 145px;"></ellipse>
+<ellipse class="prop" cx="145" cy="145" fill="url(#lightGrad)" opacity="0.9" rx="20" ry="5" stroke="#06b6d4" stroke-width="1" style="transform-origin: 145px 145px;"></ellipse>
+<rect fill="url(#lightGrad)" filter="url(#shadow)" height="60" rx="12" stroke="#2563eb" stroke-width="2" width="50" x="75" y="70"></rect>
+<rect fill="#0f172a" height="46" rx="8" stroke="#06b6d4" stroke-width="1" width="36" x="82" y="77"></rect>
+<circle cx="100" cy="100" fill="url(#blueGrad)" filter="url(#glow)" r="10"></circle>
+<circle cx="100" cy="100" fill="#ffffff" r="4"></circle>
+<path d="M90,130 L110,130 L106,144 L94,144 Z" fill="#1e3a8a"></path>
+<circle cx="100" cy="144" fill="#06b6d4" filter="url(#glow)" r="6"></circle>
+<circle cx="88" cy="84" fill="#ef4444" filter="url(#glow)" r="2"></circle>
+<circle cx="112" cy="84" fill="#22c55e" filter="url(#glow)" r="2"></circle>
+                        </svg>
+                    </div>
+                    <h4 class="tech-area-title">Drone Technology</h4>
+                </div>
+                <div class="tech-area-card">
+                    <div class="tech-area-icon">
+                        <svg class="tech-svg" height="100%" viewBox="0 0 200 200" width="100%">
+                                                        <ellipse cx="100" cy="100" fill="none" rx="75" ry="30" stroke="url(#blueGrad)" stroke-width="4" transform="rotate(45, 100, 100)"></ellipse>
+                            <ellipse cx="100" cy="100" fill="none" rx="75" ry="30" stroke="#06b6d4" stroke-dasharray="10 5" stroke-width="4" transform="rotate(-45, 100, 100)"></ellipse>
+                            <circle cx="100" cy="100" fill="url(#blueGrad)" filter="url(#glow)" r="12"></circle>
+                            <circle cx="80" cy="80" fill="#06b6d4" r="6"></circle>
+                            <circle cx="120" cy="120" fill="#2563eb" r="6"></circle>
+                            <line stroke="#06b6d4" stroke-width="3" x1="100" x2="80" y1="100" y2="80"></line>
+                            <line stroke="#2563eb" stroke-width="3" x1="100" x2="120" y1="100" y2="120"></line>
+                            <circle cx="120" cy="80" fill="#ffffff" filter="url(#glow)" r="6"></circle>
+                            <circle cx="80" cy="120" fill="#ffffff" filter="url(#glow)" r="6"></circle>
+                            <line stroke="#ffffff" stroke-width="2" x1="100" x2="120" y1="100" y2="80"></line>
+                            <line stroke="#ffffff" stroke-width="2" x1="100" x2="80" y1="100" y2="120"></line>
+                        </svg>
+                    </div>
+                    <h4 class="tech-area-title">Quantum Machine Learning</h4>
+                </div>
+                <div class="tech-area-card">
+                    <div class="tech-area-icon">
+                        <svg class="tech-svg" height="100%" viewBox="0 0 200 200" width="100%">
+                            <!-- Outer Orbit / Cycle -->
+<path d="M100,25 A75,75 0 1,1 99.9,25" fill="none" stroke="url(#blueGrad)" stroke-dasharray="25 15" stroke-width="4"></path>
+<polygon fill="#06b6d4" points="100,15 110,25 100,35"></polygon>
+<!-- Circuit Lines (Engineering) -->
+<polyline fill="none" points="40,100 65,100 85,120 115,120" stroke="#2563eb" stroke-width="4"></polyline>
+<circle cx="40" cy="100" fill="#ffffff" filter="url(#glow)" r="5"></circle>
+<circle cx="115" cy="120" fill="#2563eb" r="5"></circle>
+<polyline fill="none" points="160,100 135,100 115,80 85,80" stroke="#06b6d4" stroke-width="4"></polyline>
+<circle cx="160" cy="100" fill="#ffffff" filter="url(#glow)" r="5"></circle>
+<circle cx="85" cy="80" fill="#06b6d4" r="5"></circle>
+<!-- Center Leaf (Sustainability) -->
+<path d="M100,145 C60,145 60,85 100,65 C140,85 140,145 100,145 Z" fill="url(#lightGrad)" filter="url(#shadow)" opacity="0.8" stroke="#06b6d4" stroke-width="3"></path>
+<!-- Leaf Central Vein -->
+<line stroke="#2563eb" stroke-width="3" x1="100" x2="100" y1="145" y2="65"></line>
+<!-- Leaf Side Veins -->
+<line stroke="#2563eb" stroke-width="2" x1="100" x2="80" y1="125" y2="105"></line>
+<line stroke="#2563eb" stroke-width="2" x1="100" x2="120" y1="110" y2="90"></line>
+<line stroke="#2563eb" stroke-width="2" x1="100" x2="85" y1="90" y2="75"></line>
+                        </svg>
+                    </div>
+                    <h4 class="tech-area-title">Sustainable Engineering</h4>
+                </div>
+            </div>
+
+        </div>
+        </div>
+	   </div>
+
+        <div class="split-layout reveal"
+            style="margin-bottom: 6rem; border-top: 2px solid var(--text-main); padding-top: 3rem;">
+            <div>
+                <h3 style="font-size: 2.5rem; margin-bottom: 1rem;">Ed-Tech Solutions</h3>
+                <p style="font-family: var(--font-heading); font-size: 1.2rem; font-weight: 600;">ArQbit Edutech
+                    Industry Readiness 4-Year Development Journey</p>
+                <div class="process-flow">
+                    <span class="process-node">Learn</span><span class="process-arrow">&rarr;</span>
+                    <span class="process-node">Build</span><span class="process-arrow">&rarr;</span>
+                    <span class="process-node">Create</span><span class="process-arrow">&rarr;</span>
+                    <span class="process-node">Lead</span>
+                </div>
+                <p style="margin-top: 2rem;">ArQbit Industry transforms the traditional four-year college journey into a
+                    real-world innovation journey, where students move beyond textbooks and examinations to discover,
+                    build, research, innovate and lead. From the first year, students explore emerging technologies such
+                    as AI, Quantum Computing, Blockchain, Semiconductor Technology, Robotics and Sustainable
+                    Engineering, then progressively develop real projects, research experience, prototypes, industry
+                    portfolios and entrepreneurial ideas.</p>
+                <p>By the final year, the goal is to help students become more than degree holders—they become
+                    future-ready technology creators with the confidence to solve real-world problems, collaborate with
+                    industry, pursue R&D, develop products or build their own ventures.</p>
+                <p><strong>What Students Build:</strong> Instead of only completing coursework, students progressively
+                    create a professional technology portfolio.</p>
+            </div>
+
+            <div>
+                <div class="timeline-container">
+                    <div class="timeline-item">
+                        <div class="timeline-year">Year 1</div>
+                        <div class="timeline-flow">Skills <span>&rarr;</span> Mini Projects <span>&rarr;</span>
+                            Technology Foundation</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">Year 2</div>
+                        <div class="timeline-flow">Research <span>&rarr;</span> GitHub <span>&rarr;</span> Prototype
+                            <span>&rarr;</span> Industry Project
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">Year 3</div>
+                        <div class="timeline-flow">Innovation <span>&rarr;</span> Product <span>&rarr;</span> Patent
+                            Preparation <span>&rarr;</span> Startup Concept</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">Year 4</div>
+                        <div class="timeline-flow">Capstone <span>&rarr;</span> Industry Demonstration
+                            <span>&rarr;</span> Entrepreneurship <span>&rarr;</span> Career Readiness
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        
+
+        
+
+        <div class="tech-area-section">
+            <div class="tech-area-header">
+                <h3>Technology Areas</h3>
+                <p>Building across emerging technologies to create future-ready solutions.</p>
+            </div>
+            
+
+        <div class="grid-3 reveal">
+            <div class="minimal-block">
+                <h3>Fintech Solutions</h3>
+                <p>Enabling fast, secure, and accessible digital financial services through modern technologies,
+                    intelligent payment solutions, and mobile-first platforms. Our solutions support seamless online
+                    transactions, digital banking, financial analytics, and secure financial operations.</p>
+            </div>
+            <div class="minimal-block">
+                <h3>Health Tech Solutions</h3>
+                <p>Pioneering AI and Quantum Machine Learning (QML) solutions empowering healthcare professionals with
+                    advanced tools for medical imaging, early disease detection, and insightful clinical data analysis.
+                    We harness hybrid models to revolutionize healthcare data processing.</p>
+            </div>
+            <div class="minimal-block">
+                <h3>AgriTech Solutions</h3>
+                <p>Smart farming tools using AI with drones, robots, image recognition, connected devices, and smart
+                    data analysis for precise farming. Our tools help with monitoring crops, finding diseases, improving
+                    watering, and mapping farm fields.</p>
+            </div>
+            <div class="minimal-block">
+                <h3>Space Science</h3>
+                <p>Creating AI and QML methods for smart space and satellite imaging. We focus on improving how images
+                    are processed, finding important details, organizing images into parts, and reducing image noise
+                    using quantum technology to analyze large space data.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 04 TECHNOLOGY DOMAINS -->
+    <section class="section">
+        <div class="section-header reveal">
+            <h2>Technology Domains</h2>
+        </div>
+
+        <div class="numbered-list">
+            <div class="numbered-item reveal">
+                <div class="number-huge">01</div>
+                <div class="numbered-content">
+                    <h3>Quantum Computing</h3>
+                    <p>Our goal is to be leaders in quantum machine learning, creating mixed models that solve problems
+                        traditional systems cannot. We are building early versions of quantum communication for safe,
+                        high-quality data transfer. We want to include post-quantum cryptography in our hardware, making
+                        networks secure by design.</p>
+                    <p>Our research focuses on quantum measurement to get extremely precise results. We are testing
+                        quantum sensing devices for real-world environmental and industrial monitoring. In all five
+                        areas, our goal is to move from idea to working prototype, delivering a full quantum system from
+                        the start.</p>
+                </div>
+            </div>
+
+            <div class="numbered-item reveal">
+                <div class="number-huge">02</div>
+                <div class="numbered-content">
+                    <h3>Blockchain Technology</h3>
+                    <p>At ArQbit Quantum AI, we develop secure, scalable, and privacy-focused blockchain solutions for
+                        emerging businesses, enterprises, and digital ecosystems. Our capabilities include Solidity
+                        smart contracts, EVM-based applications, private and consortium blockchain networks, Hyperledger
+                        Fabric, decentralized storage, blockchain security auditing, and cryptographic technologies such
+                        as ECC, secure hashing, and Zero-Knowledge Proofs (ZKPs).</p>
+                    <p>We aim to transform blockchain research and emerging technologies into practical, trusted, and
+                        market-ready solutions for businesses, institutions, and startups.</p>
+                    <p
+                        style="font-family: var(--font-heading); font-weight: 700; font-size: 0.9rem; text-transform: uppercase; color: var(--text-muted); margin-top: 1rem;">
+                        Secure Infrastructure • Smart Contracts • Enterprise Blockchain • Web3 • Cryptographic
+                        Innovation</p>
+                </div>
+            </div>
+
+            <div class="numbered-item reveal">
+                <div class="number-huge">03</div>
+                <div class="numbered-content">
+                    <h3>Semiconductor Technology</h3>
+                    <p>At ArQbit, we work on combining Quantum Machine Learning (QML), AI, and advanced chip design to
+                        create the next generation of computing hardware. Our technology includes physical chip design,
+                        improving logic and control systems, designing circuits that use both analog and digital
+                        signals, testing, optimizing layouts, making chips easier to test, and improving manufacturing
+                        processes.</p>
+                    <p>We explore QML-based methods for planning chip layouts, placing and connecting components, saving
+                        power, analyzing timing, predicting circuit performance, finding faults, and exploring design
+                        options. Our hybrid quantum-classical systems mix traditional electronic design tools with AI
+                        and QML algorithms to solve complex chip design and optimization challenges.</p>
+                </div>
+            </div>
+
+            <div class="numbered-item reveal">
+                <div class="number-huge">04</div>
+                <div class="numbered-content">
+                    <h3>Drone Technology & Robotics</h3>
+                    <p>ArQbit Technology aims to create smart self-operating drones, robots, and industrial automation
+                        by combining AI, computer vision, ROS2, IoT, and edge computing. Our goal is to build
+                        self-flying drone platforms with advanced sensing, navigation, mapping, and real-time
+                        decision-making features.</p>
+                    <p>We work on ROS2-based robotic systems, industrial automation setups, and connected IoT solutions
+                        for practical uses. Our research uses ESP32, LoRa, FreeRTOS, MQTT, PLC, LiDAR, and AI
+                        technologies to build flexible prototypes and smart systems. We focus on areas like farming,
+                        infrastructure checks, environmental monitoring, logistics, industrial automation, and disaster
+                        response.</p>
+                </div>
+            </div>
+
+            <div class="numbered-item reveal">
+                <div class="number-huge">05</div>
+                <div class="numbered-content">
+                    <h3>Sustainable Engineering</h3>
+                    <p>ArQbit delivers sustainable engineering powered by AI, QML, and IoT, tackling climate, energy,
+                        and environmental challenges with cutting-edge solutions. We champion renewable energy, carbon
+                        management, climate monitoring, green computing, smart infrastructure, and resource optimization
+                        to drive a greener future.</p>
+                    <p>We integrate AI/QML, IoT, remote sensing, digital twins, and data analytics to improve energy
+                        efficiency. We envision a seamless flow from sustainable engineering to climate technology,
+                        AI/QML, clean energy, and environmental innovation, creating scalable, market-ready solutions.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 05 ABOUT US & 06 LEADERSHIP -->
+    <section class="section section-alt">
+        <div class="section-header reveal">
+            <h2>About Us</h2>
+        </div>
+
+        <div class="editorial-text reveal" style="margin-bottom: 5rem;">
+            ArQbit Technologies Pvt. Ltd. is at the forefront of groundbreaking innovation, pushing boundaries in
+            Artificial Intelligence, Quantum Computing, Quantum Machine Learning, Semiconductor Technologies,
+            Blockchain, Drones and Robotics, Computer Vision, and Sustainable Digital Innovation. We bridge the gap
+            between academic research and real-world industry challenges.
+        </div>
+
+        <h3 class="reveal"
+            style="font-size: 2rem; margin-bottom: 3rem; border-bottom: 1px solid var(--divider); padding-bottom: 1rem; text-align: center;">
+            Leadership</h3>
+        <div class="grid-3 reveal" style="margin-bottom: 5rem;">
+            <div class="profile-block">
+                <div class="profile-avatar">AM</div>
+                <div class="profile-name">Arun Manna</div>
+                <div class="profile-role">Founder & CEO</div>
+                <p>PhD Scholar NIT Arunachal Pradesh.</p>
+				<p>Specialization: Quantum machine learning, Computer Vision, Medical Imaging.</p>
+            </div>
+            <div class="profile-block">
+                <div class="profile-avatar">BB</div>
+                <div class="profile-name">Bijit Banerjee</div>
+                <div class="profile-role">Founding Member and R&D Engineer</div>
+                <p>UGC NET qualified Research Scholar.</p>
+				<p>Specialization: Blockchain, AI/ML, Sustainable Engineering.</p>
+            </div>
+            </div>
+            <div class="profile-block">
+                <div class="profile-avatar">SM</div>
+                <div class="profile-name">Saswata Maiti</div>
+                <div class="profile-role">Business Operation & Marketing</div>
+                <p>B. Tech. M. B.A.</p>
+            </div>
+        </div>
+
+        <h3 class="reveal"
+            style="font-size: 2rem; margin-bottom: 3rem; border-bottom: 1px solid var(--divider); padding-bottom: 1rem; text-align: center;">
+            Advisors & Experts</h3>
+        <div class="grid-3 reveal">
+            <div class="profile-block">
+                <div class="profile-avatar">AM</div>
+                <div class="profile-name">Alenrix Maiti</div>
+                <div class="profile-role">Research Engineer</div>
+                <p>PhD Scholar Jadavpur University.</p>
+            </div>
+            <div class="profile-block">
+                <div class="profile-avatar">SS</div>
+                <div class="profile-name">Surajit Sarkar</div>
+                <div class="profile-role">Space Research Engineer</div>
+                <p>PhD Scholar Jadavpur University.</p>
+            </div>
+            <div class="profile-block">
+                <div class="profile-avatar">SH</div>
+                <div class="profile-name">Souvik Halder</div>
+                <div class="profile-role">Multimodal Research Engineer</div>
+                <p>PhD Scholar Jadavpur University.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 07 VISION & MISSION -->
+    <section class="section">
+        <div class="split-layout reveal">
+            <div>
+                <h2 style="font-size: 3.5rem; margin-bottom: 2rem;">Vision</h2>
+                <div class="editorial-text">Most ecosystems stick to their strengths: labs dive into research, schools
+                    dedicate themselves to teaching, and companies handle deployment. Each excels alone, yet they miss
+                    out on the breakthroughs that only true collaboration can spark. ArQbit takes a different path.
+                </div>
+                <p>We are a single, dynamic system where every part is active, constantly generating fresh
+                    opportunities. Quantum-AI, EdTech, R&D, Blockchain, Semiconductors, Drone & Robotics, and
+                    Sustainable Engineering are not isolated projects here. They form five interconnected modules,
+                    designed so discoveries flow rapidly from ideas to real-world impact, and skills multiply with every
+                    cycle.</p>
+                <p style="font-family: var(--font-heading); font-weight: 700; font-size: 1.2rem; margin-top: 2rem;">We
+                    are not just building a company; we are growing a system that amplifies its influence with every
+                    step.</p>
+            </div>
+
+            <div style="background: var(--bg-alt); padding: 4rem; border: 1px solid var(--divider);">
+                <h2 style="font-size: 2.5rem; margin-bottom: 2rem;">The ArQbit Protocol</h2>
+                <p style="margin-bottom: 3rem;">Our mission is driven by The ArQbit Protocol.</p>
+
+                <div style="display: flex; flex-direction: column; gap: 2.5rem;">
+                    <div>
+                        <h4 style="font-size: 1.5rem; margin-bottom: 0.5rem; color: var(--accent-blue);">Ingest</h4>
+                        <p>No matter if it is a student, a research question, or an industry challenge, everything
+                            begins the same way: with curiosity.</p>
+                    </div>
+
+                    <div style="width: 2px; height: 30px; background: var(--divider); margin-left: 1rem;"></div>
+
+                    <div>
+                        <h4 style="font-size: 1.5rem; margin-bottom: 0.5rem; color: var(--accent-blue);">Compile</h4>
+                        <p>We channel that curiosity into Quantum AI, AI/ML, Blockchain, Semiconductor technology, and
+                            Sustainable Engineering. These are more than departments; they transform curiosity into
+                            tangible results.</p>
+                    </div>
+
+                    <div style="width: 2px; height: 30px; background: var(--divider); margin-left: 1rem;"></div>
+
+                    <div>
+                        <h4 style="font-size: 1.5rem; margin-bottom: 0.5rem; color: var(--accent-blue);">Feedback</h4>
+                        <p>Each result sparks a new beginning. The engineer who deploys a solution becomes a mentor for
+                            the next wave. The cycle does not just repeat; it accelerates with every turn.</p>
+                    </div>
+                </div>
+
+                <div style="margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--divider);">
+                    <p style="font-size: 1rem;"><strong>During runtime</strong>, the ArQbit Global Quantum Talent Hub
+                        brings together students, researchers, mentors, universities, startups, and industry. They all
+                        collaborate through internships, fellowships, and live projects.</p>
+                    <p style="font-size: 1rem; margin-bottom: 0;"><strong>Exit condition:</strong> none.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 08 RESEARCH & DEVELOPMENT -->
+    <section class="section section-alt">
+        <div class="section-header reveal">
+            <h2>Research & Development</h2>
+            <p
+                style="font-family: var(--font-heading); font-size: 2rem; font-style: italic; color: var(--accent-blue); margin-top: 1rem;">
+                “We are Hunting for Quantum Brains”</p>
+        </div>
+
+        <div class="editorial-text reveal" style="margin-bottom: 4rem;">
+            At ArQbit, we view quantum research as a vibrant ecosystem where physics, computing, imaging, and
+            communication converge to spark new possibilities. By weaving together Quantum Materials & Devices, Quantum
+            Machine Learning, Quantum Imaging, Quantum Communication, and Quantum Key Distribution, we transform
+            breakthrough quantum concepts into cutting-edge algorithms, next-generation imaging tools, functional
+            prototypes, and real-world industry solutions.
+        </div>
+
+        <div class="grid-3 reveal" style="margin-bottom: 4rem;">
+            <div>
+                <p>Our R&D Centre pioneers the fusion of blockchain with quantum-safe cryptography, forging distributed
+                    ledgers that stand strong against quantum threats. We are at the forefront of drone robotics,
+                    harnessing quantum sensors and communication networks to enable autonomous surveillance, navigation,
+                    and rapid disaster response.</p>
+            </div>
+            <div>
+                <p>Our semiconductor research explores novel materials for qubits and cold chips, bridging the gap
+                    between classical and quantum hardware. Committed to sustainable engineering, we design
+                    energy-efficient quantum systems and leverage quantum simulation to discover new materials for clean
+                    energy and carbon capture.</p>
+            </div>
+            <div>
+                <p>Through ArQbit's Global Quantum Talent Hub, we unite brilliant minds—researchers, engineers, and
+                    visionaries from around the world—to accelerate the journey from bold ideas to working prototypes,
+                    and from prototypes to transformative real-world impact.</p>
+            </div>
+        </div>
+
+        <div class="process-flow reveal"
+            style="padding: 3rem 0; border-top: 1px solid var(--divider); border-bottom: 1px solid var(--divider);">
+            <span class="process-node">Research</span><span class="process-arrow">&rarr;</span>
+            <span class="process-node">Innovation</span><span class="process-arrow">&rarr;</span>
+            <span class="process-node">Prototype</span><span class="process-arrow">&rarr;</span>
+            <span class="process-node">Validation</span><span class="process-arrow">&rarr;</span>
+            <span class="process-node">Industry</span><span class="process-arrow">&rarr;</span>
+            <span class="process-node" style="color: var(--accent-blue);">Impact</span>
+        </div>
+
+        <div class="reveal" style="margin-top: 5rem;">
+            <h3 style="font-size: 2rem; margin-bottom: 3rem;">ArQbit Global Centre for Quantum Research & AI Innovation
+                (GCQRI)</h3>
+            <div class="split-layout" style="gap: 2rem;">
+                <div class="minimal-block">
+                    <h4>i. Research Areas</h4>
+                    <p>(Connected with our domains)</p>
+                </div>
+                <div class="minimal-block">
+                    <h4>ii. Technical Blog</h4>
+                    <p>[Recent works updates placeholder]</p>
+                </div>
+                <div class="minimal-block">
+                    <h4>iii. Publications</h4>
+                    <p>[Publications placeholder]</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 09 ARQBIT QUANTUM AI MODEL SCHOOL -->
+    <section class="section">
+        <div class="section-header reveal">
+            <h2>ArQbit Quantum AI Model School</h2>
+            <p>Turning students into advanced technology leaders through hands-on AI and robotics learning.</p>
+        </div>
+
+        <div class="editorial-text reveal">
+            From making robots that follow lines to using AI in healthcare and flying drones on their own, students
+            learn by solving real problems. We don't just teach technology—we create the innovators who will shape the
+            future.
+        </div>
+
+        <div class="table-container reveal">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Program</th>
+                        <th>Classes</th>
+                        <th>Key Learning</th>
+                        <th>Key Build</th>
+                        <th>Outcome</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="font-family: var(--font-heading); font-weight: 700; font-size: 1.2rem;">AI Explorers
+                        </td>
+                        <td>VI–VIII</td>
+                        <td>Scratch, Sensors, AI basics</td>
+                        <td>Line-following robot, Chatbot</td>
+                        <td>From coding to creation – students transition from passive consumers to active builders of
+                            intelligent systems.</td>
+                    </tr>
+                    <tr>
+                        <td style="font-family: var(--font-heading); font-weight: 700; font-size: 1.2rem;">AI Builders
+                        </td>
+                        <td>IX–X</td>
+                        <td>Python, ML, Arduino, CV</td>
+                        <td>Smart home, Face detection</td>
+                        <td>From learners to solution-makers – students design AI powered systems that solve real-world
+                            problems.</td>
+                    </tr>
+                    <tr>
+                        <td style="font-family: var(--font-heading); font-weight: 700; font-size: 1.2rem;">AI Innovators
+                        </td>
+                        <td>XI–XII</td>
+                        <td>Neural networks, Drones, ROS</td>
+                        <td>Healthcare AI, Delivery drone</td>
+                        <td>From students to deep-tech pioneers – students deploy industry-grade AI and robotics, ready
+                            to lead in emerging technologies.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- 10 SOLUTIONS, 11 COMMUNITY, 12 CAREER, 13 COLLABORATION -->
+    <section class="section section-alt">
+        <div class="split-layout reveal"
+            style="border-top: 2px solid var(--text-main); padding-top: 4rem; margin-bottom: 6rem;">
+            <div>
+                <h2 style="font-size: 3rem; margin-bottom: 1rem;">Solutions</h2>
+                <h3
+                    style="font-size: 1.2rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 2rem;">
+                    Products and Service</h3>
+                <p>ArQbit offers quantum products like software development kits, blockchain, drones, chips, imaging,
+                    networks, and simulation tools for defense, finance, healthcare, energy, and telecom industries.</p>
+                <p>We provide services such as custom algorithm creation, secure quantum communication setup, quantum
+                    machine learning advice, drone use, semiconductor design, prototyping, and skill development.</p>
+                <p>In education technology, we provide cloud-based quantum machine learning labs, interactive courses,
+                    teacher training, and certification programs using Qiskit, Pennylane, and TensorFlow Quantum.
+                    Students create real quantum machine learning models—from quantum kernels to mixed neural
+                    networks—solving problems in finance, healthcare, and cybersecurity.</p>
+            </div>
+
+            <div>
+                <h2 style="font-size: 3rem; margin-bottom: 1rem;">Community</h2>
+                <h3
+                    style="font-size: 1.2rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 2rem;">
+                    ARQBIT Community Hub</h3>
+                <p>Connect with student researchers, participate in deep-tech hackathons, join live workshops, and lead
+                    your campus through the Brand Ambassador Program.</p>
+
+                <h4 style="margin-top: 2rem; font-size: 1.2rem;">Community updates available</h4>
+                <p>Official announcements, workshops, hackathons, and technical updates will appear here once published
+                    by the company.</p>
+
+                <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 2rem;">
+                    <a href="#contact" class="btn btn-primary" style="padding: 0.8rem 1.5rem;">Apply Now</a>
+                    <a href="#contact" class="btn btn-secondary" style="padding: 0.8rem 1.5rem;">Host Event</a>
+                    <a href="#contact" class="btn btn-secondary" style="padding: 0.8rem 1.5rem;">Brand Ambassador</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="split-layout reveal" style="border-top: 2px solid var(--text-main); padding-top: 4rem;">
+            <div>
+                <h2 style="font-size: 3rem; margin-bottom: 2rem;">Career</h2>
+                <p>Join ArQbit's Global Quantum Talent Hub – where engineering students become advanced technology
+                    leaders. Speed up your career with portfolio reviews, live practice interviews, and direct job
+                    referrals to our partner network.</p>
+                <p>We're hiring in Quantum Machine Learning, Cryptography, Drone Robotics, Semiconductors, Blockchain,
+                    and Sustainable Engineering. Fresh graduates, interns, and experienced professionals – send your CV
+                    to <a href="mailto:orqbitofficial@gmail.com" class="text-accent"
+                        style="font-weight: 600;">orqbitofficial@gmail.com</a>.</p>
+                <p style="font-family: var(--font-heading); font-weight: 700; margin-top: 2rem;">Shape the quantum
+                    future with us – from research to real-world impact.</p>
+            </div>
+
+            <div>
+                <h2 style="font-size: 3rem; margin-bottom: 2rem;">Collaboration</h2>
+                <p>ArQbit works with schools, universities, and industry partners to provide AI and robotics education
+                    that is practical, project-focused, and prepared for the future. We offer lab setup, curriculum
+                    licensing, teacher training, and research partnerships designed to fit your institution's needs.</p>
+                <p>Our partners gain from industry guidance, student internships, company referrals, and access to
+                    ArQbit's Global Talent Hub. Together, we build skill labs, organize competitions, and create
+                    opportunities for students to become advanced technology innovators.</p>
+
+                <h4 style="margin-top: 2rem; font-size: 1.2rem;">Our Partners</h4>
+                <p style="color: var(--text-muted); font-style: italic;">[Partner names: Blank when officially
+                    collaborate then add]</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 14 CONTACT US -->
+    <section class="section reveal" id="contact">
+        <div class="contact-grid">
+            <div class="contact-info">
+                <div>
+                    <h2 style="font-size: 4rem; margin-bottom: 1rem;">Contact Us</h2>
+                    <p style="font-size: 1.5rem; color: var(--text-muted);">Send an enquiry and open a pre-filled email
+                        in one click.</p>
+                </div>
+
+                <div style="display: flex; flex-direction: column; gap: 3rem; margin-top: 2rem;">
+                    <!-- Exact reproduction of contact.html fields logic -->
+                    <div class="contact-info-block">
+                        <h4>Phone</h4>
+                        <a href="tel:+918334052718" id="contact-phone-link">+91 83340 XXXXX</a>
+                    </div>
+
+                    <div class="contact-info-block">
+                        <h4>Email</h4>
+                        <a href="mailto:arqbitofficial@gmail.com" id="contact-email-link">arqbitofficial@gmail.com</a>
+                    </div>
+
+                    <div class="contact-info-block">
+                        <h4>WhatsApp</h4>
+                        <a href="https://wa.me/918334052718" id="contact-whatsapp-link" target="_blank">Chat on WhatsApp
+                            ↗</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-form-container">
+                <!-- EXACT reproduction of contact.html form structure -->
+                <form id="contact-enquiry-form" class="contact-form">
+                    <div class="form-group">
+                        <label for="contact-name">Your Name</label>
+                        <input type="text" id="contact-name" placeholder="Enter your name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contact-phone">Phone</label>
+                        <input type="tel" id="contact-phone" pattern="[0-9]{10}" placeholder="10-digit number" required
+                            title="Please enter a valid 10-digit Indian mobile number">
+                    </div>
+                    <div class="form-group">
+                        <label for="contact-email">Email</label>
+                        <input type="email" id="contact-email" placeholder="you@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contact-course">Interested Technology</label>
+                        <select id="contact-course" required>
+                            <option value="" disabled selected>Select an option</option>
+                            <option value="Quantum Computing">Quantum Computing</option>
+                            <option value="Artificial Intelligence & Machine Learning">Artificial Intelligence & Machine
+                                Learning</option>
+                            <option value="Blockchain Technology">Blockchain Technology</option>
+                            <option value="Semiconductor Technology">Semiconductor Technology</option>
+                            <option value="Drone Technology & Robotics">Drone Technology & Robotics</option>
+                            <option value="Sustainable Engineering">Sustainable Engineering</option>
+                            <option value="Ed-Tech Solutions">Ed-Tech Solutions</option>
+                            <option value="Fintech Solutions">Fintech Solutions</option>
+                            <option value="Health Tech Solutions">Health Tech Solutions</option>
+                            <option value="AgriTech Solutions">AgriTech Solutions</option>
+                            <option value="Space Science">Space Science</option>
+                            <option value="General Enquiry">General Enquiry</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="contact-message">Message</label>
+                        <textarea id="contact-message" rows="4"
+                            placeholder="Tell us what you want to learn, enquire about, or discuss..."
+                            required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Send Enquiry ↗</button>
+                    <p class="form-help-text">Your email app will open with your enquiry prepared. Please review it and
+                        press Send.</p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- 15 FOOTER -->
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-brand brand">
+                    <span class="logo">ArQbit</span>
+                    <p>Engineering the Future</p>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <a href="#about">About Us</a>
+                    <a href="#core-areas">Core Areas</a>
+                    <a href="#domains">Technology Domains</a>
+                    <a href="#research">Research & Development</a>
+                    <a href="#contact">Contact Us</a>
+                </div>
+
+                <div class="footer-social-wrapper">
+                    <h4>Connect</h4>
+                    <div class="footer-socials">
+                        <a href="#" class="social-link" aria-label="Facebook">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z" />
+                            </svg>
+                        </a>
+                        <a href="#" class="social-link" aria-label="X (Twitter)">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                            </svg>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Instagram">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-copy">
+                &copy; <span id="current-year"></span> ArQbit Technologies Pvt. Ltd. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Set dynamic year in footer
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // Scroll Reveal Intersection Observer
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, revealOptions);
+        revealElements.forEach(el => revealObserver.observe(el));
+
+
+        // Exact JS logic from contact.html (EXACT implementation mechanism)
+        const ArqbitContactConfig = {
+            email: "arqbitofficial@gmail.com",
+            phone: "+91 83340 52718", // using existing format
+            whatsapp: "918334052718" // using existing format
+        };
+
+        const contactForm = document.getElementById('contact-enquiry-form');
+        if (contactForm) {
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+
+                const name = document.getElementById('contact-name').value.trim();
+                const phone = document.getElementById('contact-phone').value.trim();
+                const email = document.getElementById('contact-email').value.trim();
+                const course = document.getElementById('contact-course').value;
+                const message = document.getElementById('contact-message').value.trim();
+
+                // Phone Validation
+                const phoneRegex = /^[0-9]{10}$/;
+                if (!phoneRegex.test(phone)) {
+                    alert("Please enter a valid 10-digit Indian mobile number.");
+                    document.getElementById('contact-phone').focus();
+                    return;
+                }
+
+                // Email Structure
+                const subject = `ArQbit Enquiry — ${course}`;
+                const body = `ARQBIT TECHNOLOGIES
+NEW CONTACT ENQUIRY
+────────────────────────────
+
+Name:
+${name}
+
+Phone:
+${phone}
+
+Email:
+${email}
+
+Interested Technology:
+${course}
+
+Message:
+${message}
+
+────────────────────────────
+This enquiry was submitted through the ArQbit Technologies website.`;
+
+                // Open Mailto
+                const mailtoLink = `mailto:${ArqbitContactConfig.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+                window.location.href = mailtoLink;
+            });
+        }
+    </script>
+</body>
+
+</html>
+
+
+
+
+
