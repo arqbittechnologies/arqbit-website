@@ -1,0 +1,333 @@
+/* ==========================================================================
+   Immersive 3D Network Ecosystem — Aerospace WebGL Command Installation
+   ========================================================================== */
+
+.eco-outer {
+    padding: clamp(0.75rem, 2vw, 1.5rem);
+    background: #F6F4EE;
+    border: 1px solid #E4E0D5;
+    border-radius: var(--radius-panel);
+}
+
+.eco-frame {
+    position: relative;
+    overflow: hidden;
+    border-radius: 56px 20px 20px 20px;
+    background:
+        radial-gradient(ellipse 80% 55% at 50% 18%, rgba(28, 78, 63, 0.34) 0%, transparent 70%),
+        linear-gradient(180deg, #081B17 0%, #0C2621 55%, #07191A 100%);
+    border: 1px solid rgba(212, 224, 210, 0.14);
+    box-shadow: 0 28px 64px rgba(8, 22, 19, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    padding: clamp(1.25rem, 2.8vw, 2.25rem);
+    color: #F3EFE4;
+}
+
+.eco-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 0.9rem;
+    border-bottom: 1px solid rgba(243, 239, 228, 0.12);
+}
+
+.eco-topbar-left {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: clamp(0.7rem, 1.1vw, 0.82rem);
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(243, 239, 228, 0.88);
+}
+
+.eco-plus {
+    font-size: 1.05rem;
+    font-weight: 300;
+    color: #B7DF8A;
+    line-height: 1;
+}
+
+.eco-topbar-right {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+.eco-coords {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    color: rgba(243, 239, 228, 0.56);
+}
+
+.eco-beacon {
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    background: #B7DF8A;
+    box-shadow: 0 0 8px rgba(183, 223, 138, 0.45);
+}
+
+.eco-beacon--paused {
+    background: #E5A952;
+    box-shadow: none;
+}
+
+.eco-controls-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-top: 0.9rem;
+}
+
+.eco-layer-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.42rem;
+}
+
+.eco-layer-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.38rem;
+    padding: 0.32rem 0.72rem;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: rgba(243, 239, 228, 0.74);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(243, 239, 228, 0.13);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease;
+}
+
+.eco-layer-pill:hover,
+.eco-layer-pill[aria-pressed='true'] {
+    color: #081B17;
+    background: #B7DF8A;
+    border-color: #B7DF8A;
+}
+
+.eco-layer-num {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.65rem;
+    opacity: 0.75;
+}
+
+.eco-sim-controls {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+}
+
+.eco-ctrl-btn {
+    padding: 0.3rem 0.65rem;
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: rgba(243, 239, 228, 0.8);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(243, 239, 228, 0.14);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+.eco-ctrl-btn:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(243, 239, 228, 0.3);
+}
+
+.eco-ctrl-btn[aria-pressed='true'] {
+    color: #B7DF8A;
+    border-color: rgba(183, 223, 138, 0.45);
+}
+
+/* 3D WebGL Container */
+.eco-stage-3d {
+    position: relative;
+    height: 580px;
+    margin-block: clamp(0.9rem, 2vw, 1.35rem);
+    border-radius: 16px;
+    overflow: hidden;
+    background: #081B17;
+    border: 1px solid rgba(243, 239, 228, 0.1);
+}
+
+.eco-canvas-fallback {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    place-items: center;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    color: rgba(243, 239, 228, 0.6);
+}
+
+.eco-3d-tag {
+    padding: 0.22rem 0.5rem;
+    border-radius: 4px;
+    background: rgba(8, 27, 23, 0.86);
+    border: 1px solid rgba(183, 223, 138, 0.45);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    color: #F3EFE4;
+    white-space: nowrap;
+}
+
+/* Floating Translucent Dark-Glass Telemetry HUD */
+.eco-hud {
+    position: absolute;
+    left: 1rem;
+    bottom: 1rem;
+    z-index: 5;
+    width: min(310px, calc(100% - 2rem));
+    padding: 0.85rem 1rem;
+    border-radius: 12px;
+    background: rgba(8, 25, 21, 0.78);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(243, 239, 228, 0.15);
+    pointer-events: none;
+}
+
+.eco-hud-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.35rem;
+}
+
+.eco-hud-code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: #B7DF8A;
+}
+
+.eco-hud-status {
+    font-size: 0.68rem;
+    font-weight: 500;
+    padding: 0.12rem 0.45rem;
+    border-radius: 999px;
+    background: rgba(183, 223, 138, 0.14);
+    color: #F3EFE4;
+}
+
+.eco-hud-title {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: #F3EFE4;
+    margin-bottom: 0.5rem;
+}
+
+.eco-hud-hint {
+    font-size: 0.76rem;
+    line-height: 1.45;
+    color: rgba(243, 239, 228, 0.72);
+}
+
+.eco-hud-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.3rem;
+    font-size: 0.73rem;
+}
+
+.eco-hud-grid > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.eco-hud-grid dt {
+    color: rgba(243, 239, 228, 0.56);
+}
+
+.eco-hud-grid dd {
+    color: #F3EFE4;
+    text-align: right;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.7rem;
+}
+
+/* Bottom Statement */
+.eco-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid rgba(243, 239, 228, 0.12);
+}
+
+.eco-closing {
+    font-size: clamp(1.35rem, 2.5vw, 2.05rem);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    color: #F3EFE4;
+}
+
+.eco-closing span {
+    color: #B7DF8A;
+}
+
+.eco-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    font-size: 0.74rem;
+    color: rgba(243, 239, 228, 0.7);
+}
+
+.eco-legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.eco-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+}
+
+.eco-dot--lime { background: #B7DF8A; }
+.eco-dot--amber { background: #E5A952; }
+.eco-dot--ivory { background: #F3EFE4; }
+
+@media (max-width: 920px) {
+    .eco-stage-3d {
+        height: 440px;
+    }
+}
+
+@media (max-width: 640px) {
+    .eco-frame {
+        border-radius: 32px 16px 16px 16px;
+        padding: 1rem;
+    }
+
+    .eco-coords {
+        display: none;
+    }
+
+    .eco-stage-3d {
+        height: 360px;
+    }
+
+    .eco-hud {
+        position: static;
+        width: 100%;
+        margin-top: 0.75rem;
+    }
+}

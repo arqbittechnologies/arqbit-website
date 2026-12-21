@@ -1,28 +1,90 @@
 /* ==========================================================================
-   ArQbit Technologies Pvt. Ltd. — Animations & Scroll-Driven Motion
-   Respects prefers-reduced-motion · Compositor-only transforms & opacity
+   ArQbit Technologies Pvt. Ltd. — Cinematic Motion & Scroll-Driven System
+   Respects prefers-reduced-motion · GPU-composited transform, opacity & clip
    ========================================================================== */
 
-/* ---------- Initial Hero Entrance ---------- */
+/* ---------- Scroll Reading Progress Bar ---------- */
+.scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2.5px;
+    background: linear-gradient(90deg, #4338CA 0%, #7854D8 60%, #9D71E8 100%);
+    transform-origin: left center;
+    transform: scaleX(0);
+    z-index: 1200;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 240ms ease-out;
+}
+
+.scroll-progress.is-active {
+    opacity: 1;
+}
+
+/* ---------- Page Transition Veil (Smooth Exit & Entrance) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+    .js-ready #main-content {
+        animation: pageEnter 540ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    body.is-page-leaving #main-content {
+        opacity: 0;
+        transform: translateY(-8px);
+        transition: opacity 220ms cubic-bezier(0.22, 1, 0.36, 1),
+                    transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+}
+
+@keyframes pageEnter {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ---------- Cinematic Hero & Subpage Opening Sequence ---------- */
 @media (prefers-reduced-motion: no-preference) {
     .hero-enter {
-        animation: heroReveal 720ms var(--ease-out) both;
+        animation: heroReveal 720ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .hero-panel h1.hero-enter,
+    .subpage-hero h1 {
+        animation: headingMaskReveal 840ms cubic-bezier(0.22, 1, 0.36, 1) 140ms both;
+    }
+
+    .subpage-hero .section-pill {
+        animation: heroReveal 520ms cubic-bezier(0.22, 1, 0.36, 1) 40ms both;
+    }
+
+    .subpage-hero .hero-lead {
+        animation: heroReveal 640ms cubic-bezier(0.22, 1, 0.36, 1) 260ms both;
+    }
+
+    .subpage-hero .subpage-actions {
+        animation: heroReveal 640ms cubic-bezier(0.22, 1, 0.36, 1) 380ms both;
     }
 
     .hero-enter-delay-1 {
-        animation-delay: 110ms;
+        animation-delay: 140ms;
     }
 
     .hero-enter-delay-2 {
-        animation-delay: 220ms;
+        animation-delay: 280ms;
     }
 
     .hero-enter-delay-3 {
-        animation-delay: 260ms;
+        animation-delay: 400ms;
     }
 
     .hero-enter-delay-4 {
-        animation-delay: 360ms;
+        animation-delay: 520ms;
     }
 }
 
@@ -37,12 +99,28 @@
     }
 }
 
+@keyframes headingMaskReveal {
+    from {
+        opacity: 0;
+        clip-path: inset(0 0 100% 0);
+        transform: translateY(20px);
+        letter-spacing: 0.005em;
+    }
+    to {
+        opacity: 1;
+        clip-path: inset(0 0 0% 0);
+        transform: translateY(0);
+        letter-spacing: -0.025em;
+    }
+}
+
 /* ---------- Scroll-Triggered Reveals (Opt-In via .js-ready) ---------- */
 @media (prefers-reduced-motion: no-preference) {
     .js-ready .reveal {
         opacity: 0;
         transform: translateY(22px);
-        transition: opacity 580ms var(--ease-out), transform 580ms var(--ease-out);
+        transition: opacity 640ms cubic-bezier(0.22, 1, 0.36, 1),
+                    transform 640ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .js-ready .reveal.is-visible {
@@ -50,26 +128,108 @@
         transform: translateY(0);
     }
 
+    /* Typography mask reveal for section headings inside .section-top */
+    .js-ready .section-top.reveal .section-pill {
+        opacity: 0;
+        transform: translateY(10px);
+        transition: opacity 480ms cubic-bezier(0.22, 1, 0.36, 1) 40ms,
+                    transform 480ms cubic-bezier(0.22, 1, 0.36, 1) 40ms;
+    }
+
+    .js-ready .section-top.reveal h2 {
+        opacity: 0;
+        clip-path: inset(0 0 100% 0);
+        transform: translateY(16px);
+        transition: opacity 720ms cubic-bezier(0.22, 1, 0.36, 1) 110ms,
+                    clip-path 720ms cubic-bezier(0.22, 1, 0.36, 1) 110ms,
+                    transform 720ms cubic-bezier(0.22, 1, 0.36, 1) 110ms;
+    }
+
+    .js-ready .section-top.reveal p {
+        opacity: 0;
+        transform: translateY(12px);
+        transition: opacity 580ms cubic-bezier(0.22, 1, 0.36, 1) 220ms,
+                    transform 580ms cubic-bezier(0.22, 1, 0.36, 1) 220ms;
+    }
+
+    .js-ready .section-top.reveal.is-visible .section-pill,
+    .js-ready .section-top.reveal.is-visible h2,
+    .js-ready .section-top.reveal.is-visible p {
+        opacity: 1;
+        clip-path: inset(0 0 0% 0);
+        transform: translateY(0);
+    }
+
+    /* Staggered Grid / List Entrances */
     .js-ready .reveal-stagger > * {
         opacity: 0;
-        transform: translateY(16px);
-        transition: opacity 480ms var(--ease-out), transform 480ms var(--ease-out);
+        transform: translateY(20px) scale(0.985);
+        transition: opacity 580ms cubic-bezier(0.22, 1, 0.36, 1),
+                    transform 580ms cubic-bezier(0.22, 1, 0.36, 1),
+                    box-shadow 320ms cubic-bezier(0.22, 1, 0.36, 1),
+                    border-color 240ms ease-out,
+                    background-color 240ms ease-out;
     }
 
     .js-ready .reveal-stagger.is-visible > * {
         opacity: 1;
-        transform: translateY(0);
+        transform: translateY(0) scale(1);
     }
 
+    /* Masked Media & Showcase Reveals (Alternating Horizontal & Clip) */
     .js-ready .reveal-media {
-        clip-path: inset(6% 0 0 0 round 10px);
-        opacity: 0.65;
-        transition: clip-path 680ms var(--ease-out), opacity 580ms var(--ease-out);
+        clip-path: inset(8% 0 0 0 round 10px);
+        opacity: 0.4;
+        transition: clip-path 760ms cubic-bezier(0.22, 1, 0.36, 1),
+                    opacity 640ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .js-ready .reveal-media.is-visible {
         clip-path: inset(0 0 0 0 round 10px);
         opacity: 1;
+    }
+
+    .js-ready .visual-showcase.reveal .visual-showcase-media img,
+    .js-ready .case-feature-mat.reveal img {
+        clip-path: inset(0 12% 0 0);
+        transform: scale(1.06);
+        transition: clip-path 840ms cubic-bezier(0.22, 1, 0.36, 1) 120ms,
+                    transform 920ms cubic-bezier(0.22, 1, 0.36, 1) 120ms;
+    }
+
+    .js-ready .visual-showcase.reveal.is-visible .visual-showcase-media img,
+    .js-ready .case-feature-mat.reveal.is-visible img {
+        clip-path: inset(0 0 0 0);
+        transform: scale(1);
+    }
+
+    .js-ready .visual-showcase.reveal .visual-showcase-body {
+        opacity: 0;
+        transform: translateX(18px);
+        transition: opacity 640ms cubic-bezier(0.22, 1, 0.36, 1) 200ms,
+                    transform 640ms cubic-bezier(0.22, 1, 0.36, 1) 200ms;
+    }
+
+    .js-ready .visual-showcase.reveal.is-visible .visual-showcase-body {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+    /* ---------- Continuous Restrained Ambient Motion ---------- */
+    .cap-card-icon svg {
+        animation: gentleFloat 6s ease-in-out infinite;
+    }
+
+    .cap-card:nth-child(even) .cap-card-icon svg {
+        animation-delay: -3s;
+    }
+
+    .marquee-dot {
+        animation: ambientPulse 4.5s ease-in-out infinite;
+    }
+
+    .hero-panel-overlay {
+        animation: ambientBreath 12s ease-in-out infinite;
     }
 
     /* ---------- Restrained Cinematic Leadership Entrance ---------- */
@@ -265,6 +425,35 @@
                 transform: scale(0.97);
             }
         }
+    }
+}
+
+@keyframes gentleFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-3px);
+    }
+}
+
+@keyframes ambientPulse {
+    0%, 100% {
+        opacity: 0.65;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+}
+
+@keyframes ambientBreath {
+    0%, 100% {
+        opacity: 0.88;
+    }
+    50% {
+        opacity: 0.96;
     }
 }
 
