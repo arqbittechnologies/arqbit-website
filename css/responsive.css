@@ -1,0 +1,275 @@
+/* ==========================================================================
+   ArQbit Technologies Pvt. Ltd. — Responsive Adaptations & High Contrast
+   Tested widths: 360px · 390px · 430px · 768px · 1024px · 1280px · 1440px
+   ========================================================================== */
+
+/* ---------- Container-Query Stacked Tables ---------- */
+@container (width < 640px) {
+    .data-table,
+    .data-table thead,
+    .data-table tbody,
+    .data-table tr,
+    .data-table th,
+    .data-table td {
+        display: block;
+    }
+
+    .data-table thead {
+        display: none;
+    }
+
+    .data-table tbody tr {
+        padding: 0.85rem 1rem;
+        border-bottom: 1px solid var(--border-light);
+    }
+
+    .panel-dark .data-table tbody tr {
+        border-bottom-color: var(--border-dark);
+    }
+
+    .data-table tbody tr:last-child {
+        border-bottom: none;
+    }
+
+    .data-table tbody th,
+    .data-table tbody td {
+        padding: 0.28rem 0;
+        border-bottom: none;
+        white-space: normal;
+    }
+
+    .data-table tbody th {
+        font-size: 0.96rem;
+        padding-bottom: 0.4rem;
+        margin-bottom: 0.25rem;
+        border-bottom: 1px solid var(--border-light);
+    }
+
+    .panel-dark .data-table tbody th {
+        border-bottom-color: var(--border-dark);
+    }
+
+    .data-table tbody td::before {
+        content: attr(data-label);
+        display: block;
+        font-size: 0.72rem;
+        font-weight: 600;
+        color: var(--color-purple);
+        margin-bottom: 0.1rem;
+    }
+
+    .panel-dark .data-table tbody td::before {
+        color: var(--color-lavender);
+    }
+}
+
+/* ---------- 1080px: Small Laptop & Tablet Landscape ---------- */
+@media (max-width: 1080px) {
+    .site-nav,
+    .nav-desktop-cta {
+        display: none;
+    }
+
+    .cap-card--wide {
+        grid-column: span 6;
+    }
+
+    .cap-card--medium {
+        grid-column: span 6;
+    }
+
+    .cap-card {
+        grid-column: span 6;
+    }
+
+    .cap-card:last-child {
+        grid-column: span 12;
+    }
+
+    .cap-card--wide .cap-card-body {
+        max-width: 100%;
+    }
+
+    .cap-card-wave {
+        width: 44%;
+        max-width: 210px;
+        opacity: 0.85;
+    }
+
+    .grid-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .grid-3,
+    .math-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .process-flow {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+/* ---------- 920px: Tablet Portrait ---------- */
+@media (max-width: 920px) {
+    .hero-panel {
+        min-height: auto;
+        padding-bottom: 4.25rem;
+    }
+
+    .split-layout,
+    .split-layout--media,
+    .visual-showcase,
+    .case-grid,
+    .contact-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .hero-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.1rem 0;
+    }
+
+    .hero-stat:nth-child(2) {
+        border-right: none;
+    }
+
+    .hero-stat:nth-child(1),
+    .hero-stat:nth-child(2) {
+        padding-bottom: 0.9rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* ---------- 640px: Mobile (360px · 390px · 430px) ---------- */
+@media (max-width: 640px) {
+    :root {
+        --radius-panel: 16px;
+        --radius-md: 12px;
+    }
+
+    .brand-logo-img {
+        height: 30px;
+    }
+
+    .header-inner {
+        padding-inline: 0.75rem;
+    }
+
+    .cap-card,
+    .cap-card--wide,
+    .cap-card--medium,
+    .grid-2,
+    .grid-3,
+    .grid-4,
+    .math-grid,
+    .form-grid,
+    .process-flow,
+    .footer-grid {
+        grid-template-columns: minmax(0, 1fr);
+        grid-column: span 12;
+    }
+
+    .cap-card--wide {
+        min-height: auto;
+    }
+
+    .cap-card--medium {
+        min-height: auto;
+    }
+
+    .cap-card-wave {
+        position: static;
+        width: 100%;
+        max-width: 220px;
+        margin-left: auto;
+        margin-top: 0.5rem;
+    }
+
+    .section-top {
+        align-items: flex-start;
+    }
+
+    .section-top .btn {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .hero-cta-row {
+        width: 100%;
+    }
+
+    .hero-cta-row .btn {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .hero-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .hero-stat {
+        padding-inline: 0.5rem;
+    }
+
+    .hero-panel {
+        padding-bottom: 4.5rem;
+    }
+
+    .hero-media-control {
+        right: 1rem;
+        bottom: 1rem;
+    }
+
+    .kv-item {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.2rem;
+    }
+
+    .case-kpi-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .case-feature-mat img {
+        height: 180px;
+    }
+
+    .doc-actions .btn,
+    .mt-md .btn {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .marquee-item {
+        font-size: 0.9rem;
+        gap: 1.35rem;
+    }
+
+    .marquee-track,
+    .marquee-group {
+        gap: 1.35rem;
+    }
+}
+
+/* ---------- Forced Colors / High Contrast Mode ---------- */
+@media (forced-colors: active) {
+    .panel,
+    .card,
+    .cap-card,
+    .r2i-track-card,
+    .profile-card,
+    .doc-card,
+    .btn,
+    .cap-tab[aria-selected="true"]::after {
+        border-color: CanvasText;
+    }
+}
