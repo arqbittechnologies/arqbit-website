@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="Explore ArQbit's nine core deep-tech R&D focus areas across Quantum Computing, AI, AI Chip Design, PQC, Robotics & Sustainable Engineering." />
+    <meta name="theme-color" content="#F7F7F8" />
+    <title>Capabilities | ArQbit Technologies Pvt. Ltd.</title>
+
+    <link rel="icon" type="image/svg+xml" href="assets/icons/brand-mark.svg" />
+
+    <!-- Google Fonts: Google Sans ONLY (400, 500, 600, 700, Italic, Bold Italic) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap"
+        rel="stylesheet" />
+
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/animations.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+
+    <script src="js/navigation.js" defer></script>
+    <script src="js/animations.js" defer></script>
+    <script src="js/script.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <!-- Sticky Light Agency Header -->
+    <header class="site-header" id="site-header">
+        <div class="page-shell">
+            <div class="header-inner">
+                <a href="index.html" class="brand" aria-label="ArQbit Quantum AI Home">
+                    <img src="assets/images/logo_arqbit-01.svg" alt="ArQbit Quantum AI" class="brand-logo-img" />
+                </a>
+
+                <nav class="site-nav" aria-label="Primary">
+                    <ul class="nav-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="index.html#about">About</a></li>
+                        <li><a href="capabilities.html">Capabilities</a></li>
+                        <li><a href="evidence.html">Evidence Model</a></li>
+                        <li><a href="programs.html">Programs</a></li>
+                        <li><a href="index.html#leadership">Leadership</a></li>
+                        <li><a href="programs.html#documents">Brochures</a></li>
+                    </ul>
+                </nav>
+
+                <div class="nav-actions">
+                    <a href="contact.html" class="btn btn-dark btn--compact nav-desktop-cta">
+                        <span>Contact Us</span>
+                        <span class="btn-arrow" aria-hidden="true">↗</span>
+                    </a>
+                    <button type="button" class="menu-toggle" id="menu-open-btn" aria-expanded="false"
+                        aria-controls="mobile-drawer" aria-label="Open navigation menu">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" aria-hidden="true">
+                            <line x1="4" y1="7" x2="20" y2="7" />
+                            <line x1="4" y1="12" x2="20" y2="12" />
+                            <line x1="4" y1="17" x2="20" y2="17" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Accessible Slide-In Navigation Drawer -->
+    <dialog class="mobile-drawer" id="mobile-drawer" aria-label="Site navigation">
+        <div class="drawer-backdrop-hit" id="drawer-backdrop-hit"></div>
+        <div class="drawer-panel">
+            <div>
+                <div class="drawer-header">
+                    <span class="drawer-title">ArQbit Quantum AI</span>
+                    <button type="button" class="drawer-close" id="menu-close-btn" aria-label="Close navigation menu"
+                        autofocus>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" aria-hidden="true">
+                            <line x1="6" y1="6" x2="18" y2="18" />
+                            <line x1="18" y1="6" x2="6" y2="18" />
+                        </svg>
+                    </button>
+                </div>
+
+                <nav aria-label="Mobile">
+                    <ul class="drawer-links">
+                        <li><a href="index.html">Home <span>00</span></a></li>
+                        <li><a href="index.html#about">About ArQbit <span>01</span></a></li>
+                        <li><a href="capabilities.html">Capabilities <span>02</span></a></li>
+                        <li><a href="evidence.html">Evidence Model <span>03</span></a></li>
+                        <li><a href="programs.html#r2i-internship">R2I Internship <span>04</span></a></li>
+                        <li><a href="programs.html#school">AI School <span>05</span></a></li>
+                        <li><a href="index.html#leadership">Leadership <span>06</span></a></li>
+                        <li><a href="programs.html#documents">Brochures <span>07</span></a></li>
+                        <li><a href="contact.html">Contact <span>08</span></a></li>
+                    </ul>
+                </nav>
+            </div>
+
+            <div class="drawer-footer">
+                <a href="contact.html" class="btn btn-dark btn-block">
+                    <span>Start a Conversation</span>
+                    <span class="btn-arrow" aria-hidden="true">↗</span>
+                </a>
+                <p class="drawer-meta">ArQbit Technologies Pvt. Ltd.<br />ArQbit Quantum AI • +91 83340 52718</p>
+            </div>
+        </div>
+    </dialog>
+    <main id="main-content" class="page-shell panel-stack">
+    <!-- Shared SVG Gradients for Capability Icons -->
+    <svg class="visually-hidden" width="0" height="0" aria-hidden="true" focusable="false">
+        <defs>
+            <linearGradient id="purpleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#7854D8" />
+                <stop offset="100%" stop-color="#B9A0F5" />
+            </linearGradient>
+            <linearGradient id="softMatGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#EDE7FC" />
+                <stop offset="100%" stop-color="#F7F7F8" />
+            </linearGradient>
+        </defs>
+    </svg>
+        <section class="panel panel-dark subpage-hero" aria-labelledby="subpage-heading">
+            <span class="section-pill">Capabilities</span>
+            <h1 id="subpage-heading">Nine Core <span class="accent-lavender bold-italic">Focus Areas</span></h1>
+            <p class="hero-lead">Explore our deep-tech R&amp;D capabilities across Quantum Computing, AI, AI Chip Co-Design, Post-Quantum Cryptography, Robotics, and Sustainable Engineering.</p>
+            <div class="subpage-actions">
+                <a href="evidence.html" class="btn btn-purple btn--compact">
+                    <span>View Evidence Model</span>
+                    <span class="btn-arrow" aria-hidden="true">↗</span>
+                </a>
+                <a href="contact.html" class="btn btn-dark-outline btn--compact">
+                    <span>Scope an R&amp;D Sprint</span>
+                    <span class="btn-arrow" aria-hidden="true">↗</span>
+                </a>
+            </div>
+        </section>
+        <!-- 03 NINE CORE FOCUS AREAS (Asymmetric Editorial Cards) -->
+        <section class="panel panel-white" id="core-areas" aria-labelledby="capabilities-heading">
+            <div class="section-top reveal">
+                <div class="section-header-copy">
+                    <span class="section-pill"><span class="section-pill-num">03</span> — Capabilities</span>
+                    <h2 id="capabilities-heading">Nine Core <span class="accent-purple">Focus Areas</span></h2>
+                    <p>Every engagement draws on one or more of nine focus areas—reported with a tuned baseline,
+                        documented failure cases, and explicit resource cost.</p>
+                </div>
+                <a href="#capability-deep-dive" class="btn btn-dark btn--compact">
+                    <span>Deep-Dive Specs</span>
+                    <span class="btn-arrow" aria-hidden="true">↗</span>
+                </a>
+            </div>
+
+            <div class="cap-grid reveal-stagger">
+                <!-- Row 1: Asymmetric 7 + 5 Feature Pair matching the reference -->
+                <article class="cap-card cap-card--wide">
+                    <div class="cap-card-meta">
+                        <span class="cap-card-num">01 • Talent Pathway</span>
+                        <span>Portfolio-as-Credential</span>
+                    </div>
+                    <div class="cap-card-body">
+                        <h4>EdTech &amp; Talent Development</h4>
+                        <p>Learner-to-R&amp;D engineer pathway (Foundation → Practitioner → R&amp;D Intern → R&amp;D
+                            Engineer), campus co-creation labs, and LKG–Class 12 school tracks.</p>
+                    </div>
+                    <span class="cap-card-tag">Verified Code Repos</span>
+                    <img src="assets/images/capability-wave-purple.jpg" alt="" class="cap-card-wave" loading="lazy"
+                        decoding="async" aria-hidden="true" />
+                </article>
+
+                <article class="cap-card cap-card--medium">
+                    <div class="cap-card-meta">
+                        <span class="cap-card-num">02 • Quantum</span>
+                        <div class="cap-card-icon">
+                            <svg viewBox="0 0 200 200" aria-hidden="true">
+                                <ellipse cx="100" cy="100" fill="none" rx="75" ry="30" stroke="url(#purpleGrad)"
+                                    stroke-width="7" transform="rotate(30, 100, 100)" />
+                                <ellipse cx="100" cy="100" fill="none" rx="75" ry="30" stroke="#7854D8"
+                                    stroke-dasharray="10 6" stroke-width="5" transform="rotate(-30, 100, 100)" />
+                                <circle cx="100" cy="100" fill="#151519" r="14" />
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="cap-card-body">
+                        <h4>Quantum Computing</h4>
+                        <p>Noise-aware circuit prototyping in Qiskit and PennyLane, variational algorithms, readiness
+                            assessments, and quantum-inspired classical baselines.</p>
+                    </div>
+                    <div class="cap-card-strip" aria-hidden="true">
+                        Qiskit • PennyLane • Variational Circuits • Resource &amp; Noise Card
+                    </div>
+                </article>
+
+                <!-- Row 2: 3 Balanced Cards (4 + 4 + 4) -->
+                <article class="cap-card">
+                    <div class="cap-card-meta">
+                        <span class="cap-card-num">03</span>
+                        <div class="cap-card-icon">
+                            <svg viewBox="0 0 200 200" aria-hidden="true">
+                                <ellipse cx="100" cy="100" fill="none" rx="75" ry="30" stroke="url(#purpleGrad)"
+                                    stroke-width="7" transform="rotate(45, 100, 100)" />
+                                <ellipse cx="100" cy="100" fill="none" rx="75" ry="30" stroke="#A78BFA"
+                                    stroke-dasharray="10 6" stroke-width="5" transform="rotate(-45, 100, 100)" />
+                                <circle cx="100" cy="100" fill="#151519" r="13" />
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="cap-card-body">
+                        <h4>Quantum Machine Learning</h4>
+                        <p>Hybrid quantum-classical neural networks, QGANs for imbalanced data, multimodal medical
+                            imaging fusion, and strict ablation studies.</p>
+                    </div>
+                    <span class="cap-card-tag">Ablation-First Hybrid Design</span>
+                </article>
+
+                <article class="cap-card">
+                    <div class="cap-card-meta">
+                        <span class="cap-card-num">04</span>
+                        <div class="cap-card-icon">
+                            <svg viewBox="0 0 200 200" aria-hidden="true">
+                                <circle cx="100" cy="100" fill="url(#purpleGrad)" r="15" />
+                                <circle cx="58" cy="68" fill="#7854D8" r="9" />
+                                <circle cx="142" cy="68" fill="#B9A0F5" r="9" />
+                                <circle cx="58" cy="132" fill="#B9A0F5" r="9" />
+                                <circle cx="142" cy="132" fill="#7854D8" r="9" />
+                                <line x1="100" y1="100" x2="58" y2="68" stroke="#7854D8" stroke-width="5" />
+                                <line x1="100" y1="100" x2="142" y2="68" stroke="#A78BFA" stroke-width="5" />
+                                <line x1="100" y1="100" x2="58" y2="132" stroke="#A78BFA" stroke-width="5" />
+                                <line x1="100" y1="100" x2="142" y2="132" stroke="#7854D8" stroke-width="5" />
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="cap-card-body">
+                        <h4>Classical Machine Learning</h4>
+                        <p>Computer vision, industrial inspection, tabular/sensor modelling, subgroup explainability,
+                            and
+                            post-deployment drift monitoring.</p>
+                    </div>
+                    <span class="cap-card-tag">Tuned-Baseline First</span>
+                </article>
+
+                <article class="cap-card">
+                    <div class="cap-card-meta">
+                        <span class="cap-card-num">05</span>
+                        <div class="cap-card-icon">
+                            <svg viewBox="0 0 200 200" aria-hidden="true">
+                                <rect x="45" y="45" width="110" height="110" rx="16" fill="url(#softMatGrad)"
+                                    stroke="#7854D8" stroke-width="6" />
+                                <circle cx="80" cy="94" r="10" fill="#7854D8" />
+                                <circle cx="120" cy="94" r="10" fill="#151519" />
+                                <path d="M74 126 Q100 142 126 126" fill="none" stroke="#7854D8" stroke-width="6"
+                                    stroke-linecap="round" />
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="cap-card-body">
+                        <h4>Agentic AI</h4>
+                        <p>Task-specific LLM &amp; RAG pipelines, multi-step tool-calling agents, industrial digital
+                            twins, and logged human-override controls.</p>
+                    </div>
+                    <span class="cap-card-tag">Human-in-the-Loop by Default</span>
+                </article>
+
+                <!-- Row 3: 2 Balanced Half Cards (6 + 6) -->
+                <article class="cap-card cap-card--half">
+                    <div class="cap-card-meta">
+                        <span class="cap-card-num">06 • Silicon</span>
+                        <div class="cap-card-icon">
+                            <svg viewBox="0 0 200 200" aria-hidden="true">
+                                <rect fill="url(#softMatGrad)" height="110" rx="12" width="110" x="45" y="45"
+                                    stroke="#7854D8" stroke-width="5" />
+                                <rect fill="url(#purpleGrad)" height="54" rx="8" width="54" x="73" y="73" />
+                                <circle cx="100" cy="100" fill="#FFFFFF" r="9" />
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="cap-card-body">
+                        <h4>AI Chip Design</h4>
+                        <p>Algorithm-to-silicon co-design, QML &amp; ML workload profiling, quantisation, pruning, and
+                            edge inference mapping with silicon partners.</p>
+                    </div>
+                    <span class="cap-card-tag">Hardware-Aware Model Sheet</span>
+                </article>
+
+                <article class="cap-card cap-card--half">
+                    <div class="cap-card-meta">
+                        <span class="cap-card-num">07 • Security</span>
+                        <div class="cap-card-icon">
+                            <svg viewBox="0 0 200 200" aria-hidden="true">
+                                <rect x="55" y="90" width="90" height="70" rx="10" fill="url(#purpleGrad)" />
+                                <path d="M72 90 V68 a28 28 0 0 1 56 0 V90" fill="none" stroke="#151519"
+                                    stroke-width="10" />
+                                <circle cx="100" cy="125" r="9" fill="#FFFFFF" />
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="cap-card-body">
+                        <h4>Post-Quantum Cryptography</h4>
+                        <p>Standards-first migration to NIST FIPS 203 (ML-KEM), FIPS 204 (ML-DSA), and FIPS 205
+                            (SLH-DSA),
+                            cryptographic inventory &amp; edge benchmarking.</p>
+                    </div>
+                    <span class="cap-card-tag">Edge-Budgeted PQC</span>
+                </article>
+
+                <!-- Row 4: 2 Balanced Half Cards (6 + 6) -->
+                <article class="cap-card cap-card--half">
+                    <div class="cap-card-meta">
+                        <span class="cap-card-num">08 • Autonomy</span>
+                        <div class="cap-card-icon">
+                            <svg viewBox="0 0 200 200" aria-hidden="true">
+                                <line x1="55" y1="55" x2="145" y2="145" stroke="url(#purpleGrad)" stroke-width="8"
+                                    stroke-linecap="round" />
+                                <line x1="145" y1="55" x2="55" y2="145" stroke="url(#purpleGrad)" stroke-width="8"
+                                    stroke-linecap="round" />
+                                <circle cx="55" cy="55" r="16" fill="none" stroke="#7854D8" stroke-width="5" />
+                                <circle cx="145" cy="55" r="16" fill="none" stroke="#7854D8" stroke-width="5" />
+                                <circle cx="55" cy="145" r="16" fill="none" stroke="#7854D8" stroke-width="5" />
+                                <circle cx="145" cy="145" r="16" fill="none" stroke="#7854D8" stroke-width="5" />
+                                <rect x="80" y="80" width="40" height="40" rx="8" fill="#151519" />
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="cap-card-body">
+                        <h4>Robotics &amp; Drones</h4>
+                        <p>Autonomous aerial &amp; ground robotics, ROS2, Sense-Decide-Act-Fallback control loops,
+                            multispectral inspection, and PQ-secured field links.</p>
+                    </div>
+                    <span class="cap-card-tag">Field Safety by Design</span>
+                </article>
+
+                <article class="cap-card cap-card--half">
+                    <div class="cap-card-meta">
+                        <span class="cap-card-num">09 • Sustainability</span>
+                        <div class="cap-card-icon">
+                            <svg viewBox="0 0 200 200" aria-hidden="true">
+                                <path d="M100,148 C58,148 58,82 100,58 C142,82 142,148 100,148 Z"
+                                    fill="url(#softMatGrad)" stroke="#7854D8" stroke-width="6" />
+                                <line x1="100" y1="148" x2="100" y2="62" stroke="#151519" stroke-width="6" />
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="cap-card-body">
+                        <h4>Sustainable Engineering</h4>
+                        <p>Renewable energy &amp; grid optimisation, low-power edge monitoring for solar/wind assets,
+                            precision agriculture, and structural digital twins.</p>
+                    </div>
+                    <span class="cap-card-tag">Green Compute Budgeting</span>
+                </article>
+            </div>
+
+            <!-- Interactive Accessible 9-Capability Deep-Dive Tabs -->
+            <div class="tabs-wrapper reveal" id="capability-deep-dive">
+                <div class="tabs-head">
+                    <h3>Capability Deep-Dive: Protocols, Deliverables &amp; Metrics</h3>
+                    <p>Select any of our 9 focus areas to inspect its exact workflow, deliverables, and differentiator
+                        from the Company Profile. Use Left/Right arrow keys to switch tabs.</p>
+                </div>
+
+                <div class="cap-tablist" role="tablist" aria-label="Nine core capability deep-dive">
+                    <button type="button" class="cap-tab" role="tab" id="cap-tab-0" aria-selected="true"
+                        aria-controls="cap-panel-0" tabindex="0">01 EdTech</button>
+                    <button type="button" class="cap-tab" role="tab" id="cap-tab-1" aria-selected="false"
+                        aria-controls="cap-panel-1" tabindex="-1">02 Quantum Computing</button>
+                    <button type="button" class="cap-tab" role="tab" id="cap-tab-2" aria-selected="false"
+                        aria-controls="cap-panel-2" tabindex="-1">03 QML</button>
+                    <button type="button" class="cap-tab" role="tab" id="cap-tab-3" aria-selected="false"
+                        aria-controls="cap-panel-3" tabindex="-1">04 Classical ML</button>
+                    <button type="button" class="cap-tab" role="tab" id="cap-tab-4" aria-selected="false"
+                        aria-controls="cap-panel-4" tabindex="-1">05 Agentic AI</button>
+                    <button type="button" class="cap-tab" role="tab" id="cap-tab-5" aria-selected="false"
+                        aria-controls="cap-panel-5" tabindex="-1">06 AI Chip Design</button>
+                    <button type="button" class="cap-tab" role="tab" id="cap-tab-6" aria-selected="false"
+                        aria-controls="cap-panel-6" tabindex="-1">07 Post-Quantum Crypto</button>
+                    <button type="button" class="cap-tab" role="tab" id="cap-tab-7" aria-selected="false"
+                        aria-controls="cap-panel-7" tabindex="-1">08 Robotics &amp; Drones</button>
+                    <button type="button" class="cap-tab" role="tab" id="cap-tab-8" aria-selected="false"
+                        aria-controls="cap-panel-8" tabindex="-1">09 Sustainable Eng.</button>
+                </div>
+
+                <div class="cap-panel" role="tabpanel" id="cap-panel-0" aria-labelledby="cap-tab-0" tabindex="0">
+                    <div class="cap-panel-content">
+                        <h4>01 EdTech &amp; Talent Development</h4>
+                        <p><strong>Pipeline:</strong> 1. Foundation (Quantum AI) → 2. Practitioner (Guided projects
+                            &amp; code reviews) → 3. R&amp;D Intern (Live partner workstream) → 4. R&amp;D Engineer
+                            (Prototype developer).</p>
+                        <p><strong>Learning Tracks:</strong> Quantum &amp; Security (QC, QML, PQC) • AI &amp; Data (CV,
+                            LLMs, Agentic AI, XAI, Analytics) • Silicon &amp; Systems (AI/QML chip design, digital
+                            twins, blockchain traceability) • Field &amp; Sustainability (Drones, robotics, sensor
+                            fusion, green engineering).</p>
+                        <p><strong>Formats:</strong> Workshop (exercises &amp; code), Research Internship (supervised
+                            project &amp; repo), Company Cohort (tailored track &amp; benchmark report), Campus
+                            Co-Creation Lab (linked lab &amp; supervised cohorts).</p>
+                        <div class="diff-banner"><strong>Our Differentiator — Portfolio-as-Credential:</strong> Every
+                            participant finishes with a reproducible code repository, a benchmark report, and a mentor
+                            review that employers can verify directly.</div>
+                    </div>
+                </div>
+
+                <div class="cap-panel" role="tabpanel" id="cap-panel-1" aria-labelledby="cap-tab-1"
+                    hidden="until-found">
+                    <div class="cap-panel-content">
+                        <h4>02 Quantum Computing</h4>
+                        <p><strong>What We Do:</strong> Fundamentals &amp; circuit-design training (Qiskit, PennyLane),
+                            noise-aware variational/hybrid prototyping with qubit/depth/gate estimation, and readiness
+                            assessments with quantum-inspired classical baselines.</p>
+                        <p><strong>Deliverables:</strong> Readiness Report (scored scorecard) • Reference Circuits
+                            (documented repo &amp; notebooks) • Benchmark Package (quantum, hybrid &amp; classical side
+                            by side) • Resource Estimate (qubits, depth, shots, energy) • Team Workshop.</p>
+                        <p><strong>Use-Case Outlook:</strong> Optimisation (near-term hybrid/quantum-inspired), ML
+                            (exploratory QML ablations), Materials &amp; Chemistry (longer-term fault-tolerant),
+                            Security (handled via PQC practice).</p>
+                        <div class="diff-banner"><strong>Our Differentiator — Resource &amp; Noise Card:</strong>
+                            Every quantum result ships with a one-page card detailing qubits, depth, shots, noise
+                            degradation, and the classical baseline. Tools: Python, Qiskit, PennyLane, PyTorch, NumPy.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cap-panel" role="tabpanel" id="cap-panel-2" aria-labelledby="cap-tab-2"
+                    hidden="until-found">
+                    <div class="cap-panel-content">
+                        <h4>03 Quantum Machine Learning (QML)</h4>
+                        <p><strong>Five-Step QML Protocol:</strong> 1. Split (fixed train/val/test) → 2. Baseline (tuned
+                            classical model) → 3. Add Quantum (one stage at a time) → 4. Ablate (remove &amp; compare) →
+                            5. Report (repeated runs &amp; intervals).</p>
+                        <p><strong>Application Areas:</strong> Medical imaging (multimodal fusion across radiography,
+                            histopathology, ultrasound), Imbalanced data (GAN &amp; QGAN synthesis), Sensor &amp; signal
+                            data (angle-encoded hybrid classifiers), Image quality (variational denoisers).</p>
+                        <div class="diff-banner"><strong>Our Differentiator — Ablation-First Hybrid Design:</strong>
+                            The quantum stage is a removable plug-in. If removing it does not hurt performance, the
+                            partner learns early and keeps the simpler classical model.</div>
+                    </div>
+                </div>
+
+                <div class="cap-panel" role="tabpanel" id="cap-panel-3" aria-labelledby="cap-tab-3"
+                    hidden="until-found">
+                    <div class="cap-panel-content">
+                        <h4>04 Classical Machine Learning</h4>
+                        <p><strong>Five-Step Baseline:</strong> 1. Data (provenance &amp; quality) → 2. Split (fixed
+                            train/val/test) → 3. Tune (strong models &amp; repeated runs) → 4. Explain (what drives
+                            predictions) → 5. Monitor (drift &amp; retraining plan).</p>
+                        <p><strong>Deliverables:</strong> Baseline Model Package (code repo &amp; fixed split) •
+                            Validation Report (metrics, intervals, failure cases) • Explainability Report • Analytics
+                            Brief (business &amp; risk findings).</p>
+                        <div class="diff-banner"><strong>Our Differentiator — Tuned-Baseline First:</strong> Every
+                            model starts from a properly tuned classical baseline checked for provenance, subgroup
+                            performance, and explainability. Tools: Python, PyTorch, TensorFlow, gradient boosting.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cap-panel" role="tabpanel" id="cap-panel-4" aria-labelledby="cap-tab-4"
+                    hidden="until-found">
+                    <div class="cap-panel-content">
+                        <h4>05 Agentic AI</h4>
+                        <p><strong>Five-Step Workflow:</strong> 1. Scope (tools &amp; data limits) → 2. Build (agent
+                            &amp; prompts) → 3. Guardrail (human-in-the-loop mode) → 4. Evaluate (vs non-agentic
+                            baseline) → 5. Monitor (logs &amp; drift).</p>
+                        <p><strong>Capabilities &amp; Deliverables:</strong> Task-specific LLM/RAG pipelines, multi-step
+                            tool-using agents, industrial digital twins, Workflow Design Brief, Working Prototype,
+                            Evaluation Report, and Oversight &amp; Failure Log.</p>
+                        <div class="diff-banner"><strong>Our Differentiator — Human-in-the-Loop by Default:</strong>
+                            Autonomous workflows ship with human-oversight mode, full action logs, and documented
+                            failure modes while partner data stays under partner control.</div>
+                    </div>
+                </div>
+
+                <div class="cap-panel" role="tabpanel" id="cap-panel-5" aria-labelledby="cap-tab-5"
+                    hidden="until-found">
+                    <div class="cap-panel-content">
+                        <h4>06 AI Chip Design</h4>
+                        <p><strong>Algorithm-to-Silicon Pipeline:</strong> 1. Model (train &amp; validate) → 2. Profile
+                            (ops, memory, precision) → 3. Compress (quantise &amp; prune) → 4. Map (target accelerator)
+                            → 5. Verify (accuracy vs power).</p>
+                        <p><strong>Deliverables:</strong> Hardware-Aware Model Sheet (params, ops, memory, precision,
+                            latency, power targets) • Compression Study • Architecture Brief for silicon teams • Edge
+                            Inference Profile.</p>
+                        <div class="diff-banner"><strong>Our Differentiator — Hardware-Aware Model Sheet:</strong>
+                            Travels with every model so silicon teams get exact numbers on day one and software teams
+                            see hardware limits early.</div>
+                    </div>
+                </div>
+
+                <div class="cap-panel" role="tabpanel" id="cap-panel-6" aria-labelledby="cap-tab-6"
+                    hidden="until-found">
+                    <div class="cap-panel-content">
+                        <h4>07 Post-Quantum Cryptography (PQC)</h4>
+                        <p><strong>Crypto-Agility Pathway:</strong> 1. Inventory (public-key uses) → 2. Prioritise (data
+                            lifetime &amp; exposure) → 3. Pilot (hybrid classical + PQ) → 4. Migrate (phased roll-out
+                            with rollback) → 5. Monitor.</p>
+                        <p><strong>Standards &amp; Primitive Guidance:</strong> RSA/DH/ECC → NIST FIPS 203 (ML-KEM)
+                            &amp; FIPS 204 (ML-DSA) • AES-128 → 256-bit keys for long-lived data • SHA-2/SHA-3 → keep
+                            &amp; use FIPS 205 (SLH-DSA) hash-based signatures.</p>
+                        <div class="diff-banner"><strong>Our Differentiator — Edge-Budgeted PQC:</strong> We publish a
+                            Performance Budget (latency, memory, battery, bandwidth) for each device class so PQ
+                            security never silently breaks a drone, sensor, or robot.</div>
+                    </div>
+                </div>
+
+                <div class="cap-panel" role="tabpanel" id="cap-panel-7" aria-labelledby="cap-tab-7"
+                    hidden="until-found">
+                    <div class="cap-panel-content">
+                        <h4>08 Robotics &amp; Drones</h4>
+                        <p><strong>One Tested Loop:</strong> 1. Sense (drones, IoT &amp; multispectral imagery) → 2.
+                            Decide (AI on edge or cloud) → 3. Act (robot or operator action) → 4. Fallback (logged human
+                            override).</p>
+                        <p><strong>Applications &amp; Metrics:</strong> Infrastructure (crack/corrosion recall &amp;
+                            false-alarm rate) • Industrial Operations (defect catch rate, throughput, intervention rate)
+                            •
+                            Field Surveying (detection accuracy vs ground truth, area per flight).</p>
+                        <div class="diff-banner"><strong>Our Differentiator — Field Safety by Design:</strong>
+                            Human-oversight mode, documented failure modes, and PQ-secured links ship with every
+                            autonomous workflow.</div>
+                    </div>
+                </div>
+
+                <div class="cap-panel" role="tabpanel" id="cap-panel-8" aria-labelledby="cap-tab-8"
+                    hidden="until-found">
+                    <div class="cap-panel-content">
+                        <h4>09 Sustainable Engineering</h4>
+                        <p><strong>Green Compute Budgeting:</strong> 1. Measure (energy &amp; compute per model) → 2.
+                            Trade off (accuracy vs footprint) → 3. Optimise (compress &amp; right-size) → 4. Report
+                            (footprint beside accuracy).</p>
+                        <p><strong>Applications &amp; Metrics:</strong> Precision Agriculture (multispectral crop-stress
+                            mapping) • Renewable Energy (edge monitoring of solar/wind assets, fault lead time, power
+                            draw) • Infrastructure (structural digital twins).</p>
+                        <div class="diff-banner"><strong>Our Differentiator — Green Compute Budgeting:</strong> Every AI
+                            result reports its energy and compute footprint beside its accuracy so partners see resource
+                            costs before choosing a design.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Contained Dark Footer -->
+        <footer class="site-footer">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <span class="footer-logo-plate">
+                        <img src="assets/images/logo_arqbit-01.svg" alt="ArQbit Quantum AI Logo" class="brand-logo-img" />
+                    </span>
+                    <p>ArQbit Technologies Pvt. Ltd. • Core Division: ArQbit Quantum AI</p>
+                    <p class="mono-code">Evidence-Led Deep-Tech R&amp;D • India</p>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html#about">About ArQbit</a></li>
+                        <li><a href="capabilities.html">9 Core Focus Areas</a></li>
+                        <li><a href="evidence.html">Evidence Ladder</a></li>
+                        <li><a href="programs.html#r2i-internship">R2I AICTE Internship</a></li>
+                        <li><a href="programs.html#school">Quantum AI School</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Connect</h4>
+                    <div class="footer-socials">
+                        <a href="https://wa.me/918334052718" target="_blank" rel="noopener noreferrer"
+                            class="social-link" aria-label="Chat on WhatsApp">
+                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path
+                                    d="M12.03 2a9.93 9.93 0 0 0-8.49 15.13L2 22l5.02-1.49A9.94 9.94 0 1 0 12.03 2zm5.79 14.12c-.24.68-1.4 1.3-1.95 1.38-.52.08-1.18.11-1.9-.12-.44-.14-1-.33-1.72-.64-3.03-1.31-5-4.38-5.15-4.58-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.61-.38.81-.38h.59c.19 0 .44-.07.69.53.25.61.86 2.1.94 2.25.08.15.13.33.02.53-.1.2-.15.33-.3.5-.15.18-.32.4-.46.53-.15.15-.31.32-.13.62.18.3.8 1.32 1.72 2.14 1.18 1.05 2.18 1.38 2.48 1.53.3.15.48.13.66-.08.18-.2.76-.88.96-1.18.2-.3.4-.25.68-.15.28.1 1.77.83 2.07.98.3.15.5.23.58.35.08.13.08.73-.16 1.41z" />
+                            </svg>
+                        </a>
+                        <a href="mailto:arqbitofficial@gmail.com" class="social-link" aria-label="Email ArQbit">
+                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path
+                                    d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>&copy; <span id="current-year">2026</span> ArQbit Technologies Pvt. Ltd. All Rights
+                    Reserved.</span>
+                <span>Evidence, Not Hype • India</span>
+            </div>
+        </footer>
+    </main>
+</body>
+
+</html>

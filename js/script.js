@@ -38,43 +38,7 @@
     };
 
     /* ----------------------------------------------------------------------
-       3. Native <dialog> Certificate Lightbox (with click-outside fallback)
-       ---------------------------------------------------------------------- */
-    const initCertificateDialog = () => {
-        const dialog = document.getElementById('cert-dialog');
-        const openBtn = document.getElementById('open-cert-btn');
-        if (!dialog || !openBtn) return;
-
-        openBtn.addEventListener('click', () => {
-            if (!dialog.open) {
-                dialog.showModal();
-            }
-        });
-
-        if (!('closedBy' in HTMLDialogElement.prototype)) {
-            const isOutside = (e) => {
-                const r = dialog.getBoundingClientRect();
-                return (
-                    e.clientX < r.left ||
-                    e.clientX > r.right ||
-                    e.clientY < r.top ||
-                    e.clientY > r.bottom
-                );
-            };
-            let pressedOutside = false;
-            dialog.addEventListener('pointerdown', (e) => {
-                pressedOutside = isOutside(e);
-            });
-            dialog.addEventListener('pointerup', (e) => {
-                if (pressedOutside && isOutside(e)) {
-                    dialog.close();
-                }
-            });
-        }
-    };
-
-    /* ----------------------------------------------------------------------
-       4. Accessible 9-Capability Tabs (Arrow keys, Home/End, until-found)
+       3. Accessible 9-Capability Tabs (Arrow keys, Home/End, until-found)
        ---------------------------------------------------------------------- */
     const initCapabilityTabs = () => {
         const tablist = document.querySelector('.cap-tablist');
@@ -224,7 +188,6 @@
        ---------------------------------------------------------------------- */
     initYear();
     initHeroVideoControl();
-    initCertificateDialog();
     initCapabilityTabs();
     initContactForm();
 })();

@@ -18,6 +18,8 @@
         const drawerLinks = Array.from(document.querySelectorAll('.drawer-links a'));
         const allLinks = [...navLinks, ...drawerLinks];
 
+        const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+
         const sectionIds = Array.from(
             new Set(
                 allLinks
@@ -45,10 +47,21 @@
             }
 
             for (const link of allLinks) {
-                if (link.getAttribute('href') === activeId) {
-                    link.setAttribute('aria-current', 'true');
+                const href = link.getAttribute('href') || '';
+                if (href.startsWith('#')) {
+                    if (href === activeId) {
+                        link.setAttribute('aria-current', 'true');
+                    } else {
+                        link.removeAttribute('aria-current');
+                    }
                 } else {
-                    link.removeAttribute('aria-current');
+                    const [linkPage, linkHash] = href.split('#');
+                    const normalizedLinkPage = linkPage || 'index.html';
+                    if (normalizedLinkPage === currentPage && !linkHash) {
+                        link.setAttribute('aria-current', 'page');
+                    } else {
+                        link.removeAttribute('aria-current');
+                    }
                 }
             }
 
@@ -122,7 +135,7 @@
             openBtn.setAttribute('aria-expanded', 'false');
         });
 
-        drawer.querySelectorAll('a[href^="#"]').forEach((link) => {
+        drawer.querySelectorAll('a').forEach((link) => {
             link.addEventListener('click', () => {
                 closeDrawer();
             });

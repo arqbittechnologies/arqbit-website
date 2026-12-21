@@ -358,12 +358,14 @@ strong {
 }
 
 .nav-links a:hover,
-.nav-links a[aria-current="true"] {
+.nav-links a[aria-current="true"],
+.nav-links a[aria-current="page"] {
     color: var(--color-black);
 }
 
 .nav-links a:hover::after,
-.nav-links a[aria-current="true"]::after {
+.nav-links a[aria-current="true"]::after,
+.nav-links a[aria-current="page"]::after {
     transform: scaleX(1);
 }
 
@@ -639,7 +641,8 @@ strong {
 }
 
 .drawer-links a:hover,
-.drawer-links a[aria-current="true"] {
+.drawer-links a[aria-current="true"],
+.drawer-links a[aria-current="page"] {
     color: var(--color-black);
     padding-left: 0.45rem;
 }
@@ -1912,52 +1915,176 @@ strong {
     color: var(--text-muted);
 }
 
-/* ---------- Leadership Profiles ---------- */
+/* ---------- Leadership Profiles (Out-of-the-Box Cinematic Cards) ---------- */
+.leadership-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2.5rem 1.5rem;
+    padding-top: 1.75rem;
+}
+
+@media (max-width: 960px) {
+    .leadership-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 640px) {
+    .leadership-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 2.75rem;
+    }
+}
+
 .profile-card {
+    position: relative;
     display: flex;
     flex-direction: column;
-    gap: 0.6rem;
-    padding: 1.5rem;
-    background: var(--color-surface-subtle);
+    overflow: visible;
+    padding: 0 1.35rem 1.5rem;
+    background: linear-gradient(180deg, var(--color-surface-subtle) 0%, var(--color-white) 100%);
     border: 1px solid var(--border-light);
     border-radius: var(--radius-md);
-    transition: background-color var(--trans-fast), border-color var(--trans-fast), transform var(--trans-base), box-shadow var(--trans-base);
+    box-shadow: 0 10px 28px rgba(17, 17, 24, 0.04);
+    transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1),
+                border-color var(--trans-fast),
+                box-shadow 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.profile-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(circle at 50% 0%, rgba(120, 84, 216, 0.12), transparent 62%);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 420ms var(--ease-out);
 }
 
 .profile-card:hover {
-    background: var(--color-white);
     border-color: var(--color-purple-soft);
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-card-hover);
+    transform: translateY(-6px);
+    box-shadow: 0 24px 48px rgba(28, 22, 56, 0.12), 0 0 0 1px rgba(120, 84, 216, 0.18);
 }
 
-.profile-top {
-    display: flex;
-    align-items: center;
-    gap: 0.9rem;
-    margin-bottom: 0.35rem;
+.profile-card:hover::before {
+    opacity: 1;
 }
 
-.profile-monogram {
-    width: 48px;
-    height: 48px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    font-size: 0.95rem;
+.profile-frame {
+    position: relative;
+    height: 235px;
+    margin: -1.65rem 0.15rem 1.15rem;
+    border-radius: 14px;
+    overflow: hidden;
+    background: radial-gradient(circle at 50% 25%, #2d224f 0%, #12101c 100%);
+    border: 1px solid rgba(185, 160, 245, 0.32);
+    box-shadow: 0 18px 34px rgba(14, 11, 28, 0.22), 0 4px 12px rgba(120, 84, 216, 0.15);
+    transform-origin: center bottom;
+    transition: transform 460ms cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 460ms cubic-bezier(0.16, 1, 0.3, 1),
+                border-color 320ms var(--ease-out);
+}
+
+.profile-card:hover .profile-frame {
+    transform: translateY(-4px);
+    border-color: rgba(185, 160, 245, 0.72);
+    box-shadow: 0 24px 44px rgba(22, 16, 48, 0.28), 0 0 24px rgba(120, 84, 216, 0.25);
+}
+
+.profile-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 15%;
+    display: block;
+    transition: transform 680ms cubic-bezier(0.16, 1, 0.3, 1), filter 500ms var(--ease-out);
+}
+
+.profile-card:hover .profile-photo {
+    transform: scale(1.06);
+}
+
+.profile-sheen {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg, transparent 25%, rgba(255, 255, 255, 0.28) 48%, transparent 72%);
+    transform: translateX(-130%);
+    pointer-events: none;
+}
+
+.profile-index {
+    position: absolute;
+    top: 0.75rem;
+    left: 0.75rem;
+    padding: 0.22rem 0.55rem;
+    font-size: 0.72rem;
     font-weight: 700;
+    letter-spacing: 0.08em;
     color: var(--color-white);
-    background: var(--color-black);
-    border-radius: var(--radius-sm);
+    background: rgba(13, 11, 22, 0.68);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: var(--radius-pill);
 }
 
-.profile-card--founder .profile-monogram {
-    background: var(--color-purple);
+.profile-badge {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    padding: 0.24rem 0.65rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--color-white);
+    background: linear-gradient(135deg, rgba(120, 84, 216, 0.92), rgba(92, 60, 184, 0.92));
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: var(--radius-pill);
+    box-shadow: 0 4px 12px rgba(120, 84, 216, 0.35);
+}
+
+.profile-badge--scientist {
+    background: rgba(18, 17, 26, 0.8);
+    border-color: rgba(185, 160, 245, 0.35);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.profile-monogram-stage {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    place-items: center;
+    position: relative;
+    background: radial-gradient(circle at 50% 45%, rgba(120, 84, 216, 0.28) 0%, rgba(17, 16, 26, 0.95) 70%);
+}
+
+.profile-orbital {
+    position: absolute;
+    width: 126px;
+    height: 126px;
+    border-radius: 50%;
+    border: 1px dashed rgba(185, 160, 245, 0.45);
+    box-shadow: inset 0 0 28px rgba(120, 84, 216, 0.22);
+}
+
+.profile-monogram-text {
+    position: relative;
+    font-size: 2.25rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--color-lavender);
+}
+
+.profile-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
 }
 
 .profile-name {
-    font-size: 1.12rem;
+    font-size: 1.18rem;
     font-weight: 600;
     line-height: 1.2;
     letter-spacing: -0.015em;
@@ -1965,16 +2092,89 @@ strong {
 }
 
 .profile-role {
-    font-size: 0.78rem;
-    font-weight: 500;
+    font-size: 0.8rem;
+    font-weight: 600;
     color: var(--color-purple);
-    margin-top: 0.15rem;
+    margin-bottom: 0.25rem;
 }
 
-.profile-card p {
-    font-size: 0.9rem;
+.profile-credential {
+    font-size: 0.88rem;
+    line-height: 1.45;
+    color: var(--color-black);
+}
+
+.profile-bio {
+    font-size: 0.88rem;
     line-height: 1.55;
     color: var(--text-secondary);
+}
+
+/* ---------- Subpage Hero & Pillar Cards ---------- */
+.subpage-hero {
+    padding: clamp(2.5rem, 5vw, 4rem) var(--panel-pad-x);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.subpage-hero h1 {
+    font-size: clamp(2rem, 4.2vw, 3.25rem);
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+}
+
+.subpage-hero .hero-lead {
+    margin: 0;
+    max-width: 66ch;
+}
+
+.subpage-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+}
+
+.pillar-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.5rem;
+    background: var(--color-surface-subtle);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    transition: background-color var(--trans-fast), border-color var(--trans-fast), transform var(--trans-base), box-shadow var(--trans-base);
+}
+
+.pillar-card:hover {
+    background: var(--color-white);
+    border-color: var(--color-purple-soft);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-card-hover);
+}
+
+.pillar-card h3 {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--color-black);
+}
+
+.pillar-card p {
+    font-size: 0.92rem;
+    line-height: 1.55;
+    color: var(--text-secondary);
+}
+
+.pillar-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--color-purple);
+    margin-top: auto;
 }
 
 /* ---------- Official Document Cards ---------- */
