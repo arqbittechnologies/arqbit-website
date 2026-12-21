@@ -26,42 +26,15 @@
     };
 
     /* ----------------------------------------------------------------------
-       2. Hero Background Video Pause / Play Toggle (WCAG 2.2.2)
+       2. Hero Background Video Reduced-Motion Handling
        ---------------------------------------------------------------------- */
     const initHeroVideoControl = () => {
         const video = document.getElementById('hero-video');
-        const toggleBtn = document.getElementById('hero-video-toggle');
-        const icon = document.getElementById('hero-toggle-icon');
-        const label = document.getElementById('hero-toggle-label');
-        if (!video || !toggleBtn || !icon) return;
-
-        const PAUSE_SVG =
-            '<rect x="6" y="5" width="4" height="14" /><rect x="14" y="5" width="4" height="14" />';
-        const PLAY_SVG = '<polygon points="7,4 20,12 7,20" />';
-
-        const sync = () => {
-            const paused = video.paused;
-            if (label) label.textContent = paused ? 'Play' : 'Pause';
-            toggleBtn.setAttribute(
-                'aria-label',
-                paused ? 'Play background video' : 'Pause background video'
-            );
-            icon.innerHTML = paused ? PLAY_SVG : PAUSE_SVG;
-        };
+        if (!video) return;
 
         if (prefersReducedMotion()) {
             video.pause();
         }
-        sync();
-
-        toggleBtn.addEventListener('click', () => {
-            if (video.paused) {
-                video.play().catch(() => { });
-            } else {
-                video.pause();
-            }
-            sync();
-        });
     };
 
     /* ----------------------------------------------------------------------
@@ -132,12 +105,6 @@
             if (shouldFocus) {
                 targetTab.focus({ preventScroll: true });
             }
-
-            targetTab.scrollIntoView({
-                block: 'nearest',
-                inline: 'nearest',
-                behavior: prefersReducedMotion() ? 'auto' : 'smooth',
-            });
         };
 
         tabs.forEach((tab, idx) => {
