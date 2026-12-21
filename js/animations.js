@@ -30,7 +30,10 @@
                 entries.forEach((entry) => {
                     if (!entry.isIntersecting) return;
                     const el = entry.target;
-                    if (el.classList.contains('reveal-stagger')) {
+                    if (
+                        el.classList.contains('reveal-stagger') &&
+                        !el.classList.contains('leadership-grid')
+                    ) {
                         Array.from(el.children).forEach((child, idx) => {
                             child.style.transitionDelay = `${Math.min(idx * 50, 300)}ms`;
                         });

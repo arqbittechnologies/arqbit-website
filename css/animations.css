@@ -72,14 +72,38 @@
         opacity: 1;
     }
 
-    /* ---------- Cinematic Leadership Card & Portrait Entrance ---------- */
+    /* ---------- Restrained Cinematic Leadership Entrance ---------- */
+    .js-ready .leadership-header .leadership-title {
+        opacity: 0;
+        transform: translateY(14px);
+        transition: opacity 600ms cubic-bezier(0.22, 1, 0.36, 1),
+                    transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .js-ready .leadership-header.is-visible .leadership-title {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .js-ready .leadership-header .leadership-subtitle {
+        opacity: 0;
+        transform: translateY(10px);
+        transition: opacity 500ms cubic-bezier(0.22, 1, 0.36, 1) 120ms,
+                    transform 500ms cubic-bezier(0.22, 1, 0.36, 1) 120ms;
+    }
+
+    .js-ready .leadership-header.is-visible .leadership-subtitle {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
     .js-ready .leadership-grid > .profile-card {
         opacity: 0;
-        transform: translateY(42px) scale(0.94);
-        transition: opacity 760ms cubic-bezier(0.16, 1, 0.3, 1),
-                    transform 820ms cubic-bezier(0.16, 1, 0.3, 1),
-                    border-color 240ms var(--ease-out),
-                    box-shadow 420ms cubic-bezier(0.16, 1, 0.3, 1);
+        transform: translateY(22px) scale(0.975);
+        transition: opacity 760ms cubic-bezier(0.22, 1, 0.36, 1),
+                    transform 760ms cubic-bezier(0.22, 1, 0.36, 1),
+                    box-shadow 320ms cubic-bezier(0.22, 1, 0.36, 1),
+                    border-color 240ms ease-out;
     }
 
     .js-ready .leadership-grid.is-visible > .profile-card {
@@ -87,50 +111,55 @@
         transform: translateY(0) scale(1);
     }
 
+    .js-ready .leadership-grid.is-visible > .profile-card:nth-child(1) { transition-delay: 0ms; }
+    .js-ready .leadership-grid.is-visible > .profile-card:nth-child(2) { transition-delay: 140ms; }
+    .js-ready .leadership-grid.is-visible > .profile-card:nth-child(3) { transition-delay: 280ms; }
+    .js-ready .leadership-grid.is-visible > .profile-card:nth-child(4) { transition-delay: 420ms; }
+    .js-ready .leadership-grid.is-visible > .profile-card:nth-child(5) { transition-delay: 560ms; }
+
     .js-ready .leadership-grid .profile-photo,
-    .js-ready .leadership-grid .profile-monogram-stage {
-        clip-path: inset(16% 8% 16% 8% round 14px);
-        transform: scale(1.16);
-        filter: blur(7px) brightness(0.75);
-        transition: clip-path 960ms cubic-bezier(0.16, 1, 0.3, 1),
-                    transform 1050ms cubic-bezier(0.16, 1, 0.3, 1),
-                    filter 880ms cubic-bezier(0.16, 1, 0.3, 1);
+    .js-ready .leadership-grid .profile-monogram-emblem {
+        opacity: 0;
+        transition: opacity 620ms cubic-bezier(0.22, 1, 0.36, 1),
+                    transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .js-ready .leadership-grid.is-visible .profile-photo,
-    .js-ready .leadership-grid.is-visible .profile-monogram-stage {
-        clip-path: inset(0 0 0 0 round 14px);
-        transform: scale(1);
-        filter: blur(0) brightness(1);
+    .js-ready .leadership-grid.is-visible .profile-monogram-emblem {
+        opacity: 1;
     }
 
-    .js-ready .leadership-grid.is-visible .profile-card:nth-child(2) .profile-photo { transition-delay: 110ms; }
-    .js-ready .leadership-grid.is-visible .profile-card:nth-child(3) .profile-photo { transition-delay: 220ms; }
-    .js-ready .leadership-grid.is-visible .profile-card:nth-child(4) .profile-photo { transition-delay: 330ms; }
-    .js-ready .leadership-grid.is-visible .profile-card:nth-child(5) .profile-monogram-stage { transition-delay: 440ms; }
+    .js-ready .leadership-grid.is-visible .profile-card:nth-child(1) .profile-photo { transition-delay: 140ms, 0ms; }
+    .js-ready .leadership-grid.is-visible .profile-card:nth-child(2) .profile-photo { transition-delay: 280ms, 0ms; }
+    .js-ready .leadership-grid.is-visible .profile-card:nth-child(3) .profile-photo { transition-delay: 420ms, 0ms; }
+    .js-ready .leadership-grid.is-visible .profile-card:nth-child(4) .profile-photo { transition-delay: 560ms, 0ms; }
+    .js-ready .leadership-grid.is-visible .profile-card:nth-child(5) .profile-monogram-emblem { transition-delay: 700ms, 0ms; }
 
-    .js-ready .leadership-grid.is-visible .profile-sheen {
-        animation: profileSheenSweep 1250ms cubic-bezier(0.16, 1, 0.3, 1) 380ms both;
+    .js-ready .leadership-grid .profile-badge,
+    .js-ready .leadership-grid .profile-body {
+        opacity: 0;
+        transform: translateY(6px);
+        transition: opacity 520ms cubic-bezier(0.22, 1, 0.36, 1),
+                    transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .js-ready .leadership-grid.is-visible .profile-card:nth-child(2) .profile-sheen { animation-delay: 500ms; }
-    .js-ready .leadership-grid.is-visible .profile-card:nth-child(3) .profile-sheen { animation-delay: 620ms; }
-    .js-ready .leadership-grid.is-visible .profile-card:nth-child(4) .profile-sheen { animation-delay: 740ms; }
-    .js-ready .leadership-grid.is-visible .profile-card:nth-child(5) .profile-sheen { animation-delay: 860ms; }
+    .js-ready .leadership-grid.is-visible .profile-badge,
+    .js-ready .leadership-grid.is-visible .profile-body {
+        opacity: 1;
+        transform: translateY(0);
+    }
 
-    .profile-card:hover .profile-photo {
-        transform: scale(1.06);
-        transition-delay: 0ms !important;
-    }
-}
+    .js-ready .leadership-grid.is-visible .profile-card:nth-child(1) .profile-badge { transition-delay: 200ms; }
+    .js-ready .leadership-grid.is-visible .profile-card:nth-child(2) .profile-badge { transition-delay: 340ms; }
+    .js-ready .leadership-grid.is-visible .profile-card:nth-child(3) .profile-badge { transition-delay: 480ms; }
+    .js-ready .leadership-grid.is-visible .profile-card:nth-child(4) .profile-badge { transition-delay: 620ms; }
+    .js-ready .leadership-grid.is-visible .profile-card:nth-child(5) .profile-badge { transition-delay: 760ms; }
 
-@keyframes profileSheenSweep {
-    0% {
-        transform: translateX(-130%);
-    }
-    100% {
-        transform: translateX(130%);
-    }
+    .js-ready .leadership-grid.is-visible .profile-card:nth-child(1) .profile-body { transition-delay: 240ms; }
+    .js-ready .leadership-grid.is-visible .profile-card:nth-child(2) .profile-body { transition-delay: 380ms; }
+    .js-ready .leadership-grid.is-visible .profile-card:nth-child(3) .profile-body { transition-delay: 520ms; }
+    .js-ready .leadership-grid.is-visible .profile-card:nth-child(4) .profile-body { transition-delay: 660ms; }
+    .js-ready .leadership-grid.is-visible .profile-card:nth-child(5) .profile-body { transition-delay: 800ms; }
 }
 
 /* ---------- Tab Panel Entrance ---------- */
