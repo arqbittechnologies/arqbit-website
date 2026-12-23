@@ -68,24 +68,12 @@ export function WelcomeBanner() {
   const [activeTrackId, setActiveTrackId] = useState<string>('capabilities');
 
   useEffect(() => {
-    try {
-      const dismissed = window.sessionStorage.getItem('arqbit_welcome_dismissed');
-      if (!dismissed) {
-        const timer = window.setTimeout(() => setOpen(true), 450);
-        return () => window.clearTimeout(timer);
-      }
-    } catch {
-      setOpen(true);
-    }
+    const timer = window.setTimeout(() => setOpen(true), 400);
+    return () => window.clearTimeout(timer);
   }, []);
 
   const dismiss = () => {
     setOpen(false);
-    try {
-      window.sessionStorage.setItem('arqbit_welcome_dismissed', '1');
-    } catch {
-      // ignore storage errors
-    }
   };
 
   const activeTrack =
