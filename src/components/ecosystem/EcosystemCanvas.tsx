@@ -34,6 +34,36 @@ interface SceneProps {
   onSelectNode: (id: string) => void;
 }
 
+function OrbitalStarfield() {
+  const positions = useMemo(() => {
+    const arr = new Float32Array(110 * 3);
+    for (let i = 0; i < 110; i++) {
+      arr[i * 3] = ((i * 73) % 32) - 16;
+      arr[i * 3 + 1] = 2.2 + ((i * 41) % 10);
+      arr[i * 3 + 2] = -14 - ((i * 19) % 8);
+    }
+    return arr;
+  }, []);
+
+  return (
+    <points>
+      <bufferGeometry>
+        <bufferAttribute
+          attach="attributes-position"
+          args={[positions, 3]}
+        />
+      </bufferGeometry>
+      <pointsMaterial
+        color="#F3EFE4"
+        size={0.05}
+        transparent
+        opacity={0.35}
+        sizeAttenuation
+      />
+    </points>
+  );
+}
+
 function OrbitalArcs() {
   const geoPoints = useMemo(() => {
     const pts: Array<[number, number, number]> = [];
@@ -230,6 +260,7 @@ function SceneContent(props: SceneProps) {
         resetSignal={resetSignal}
       />
 
+      <OrbitalStarfield />
       <OrbitalArcs />
 
       <NetworkLinks3D
@@ -358,7 +389,7 @@ export function EcosystemCanvas(
     <Canvas
       shadows
       dpr={[1, 1.75]}
-      camera={{ position: [0, 2.2, 18.2], fov: 38, near: 0.1, far: 65 }}
+      camera={{ position: [0, 2.5, 19.6], fov: 38, near: 0.1, far: 65 }}
       frameloop={props.inView ? 'always' : 'demand'}
       gl={{ antialias: true, powerPreference: 'high-performance' }}
       onPointerMissed={() => props.onHoverNode(null)}

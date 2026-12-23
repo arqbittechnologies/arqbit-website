@@ -48,7 +48,7 @@ export const LAYER_OPTIONS: Array<{
 ];
 
 export const CAMERA_PRESETS: Record<LayerId, CameraPreset> = {
-  all: { position: [0, 2.2, 18.2], target: [0, 0.65, 0] },
+  all: { position: [0, 2.5, 19.6], target: [0, 0.3, 0] },
   orbital: { position: [0.5, 5.2, 12.6], target: [0, 3.8, 0] },
   aerial: { position: [2.8, 3.0, 10.2], target: [0, 1.5, 0] },
   ris: { position: [-4.6, 1.3, 6.6], target: [-2.8, -0.35, 0.8] },

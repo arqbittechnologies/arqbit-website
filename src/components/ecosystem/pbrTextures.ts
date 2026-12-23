@@ -140,3 +140,106 @@ export function createSubHullGeometry(length: number, radius: number) {
   geo.rotateZ(-Math.PI / 2); // Align along X axis
   return geo;
 }
+
+export function createAerospacePanelTexture() {
+  const [albedoCanvas, aCtx] = makeCanvas(512, 512);
+  const [bumpCanvas, bCtx] = makeCanvas(512, 512);
+
+  aCtx.fillStyle = '#CFD5D1';
+  aCtx.fillRect(0, 0, 512, 512);
+  bCtx.fillStyle = '#808080';
+  bCtx.fillRect(0, 0, 512, 512);
+
+  // Fine brushed grain
+  for (let y = 0; y < 512; y += 2) {
+    const v = 198 + ((y * 29) % 18);
+    aCtx.fillStyle = `rgb(${v},${v + 2},${v})`;
+    aCtx.fillRect(0, y, 512, 1);
+  }
+
+  // Machined panel seams & micro-rivets
+  const grid = 4;
+  const step = 512 / grid;
+  aCtx.strokeStyle = 'rgba(70, 80, 76, 0.45)';
+  aCtx.lineWidth = 2;
+  bCtx.strokeStyle = '#303030';
+  bCtx.lineWidth = 3;
+
+  for (let i = 1; i < grid; i++) {
+    const p = i * step;
+    aCtx.beginPath();
+    aCtx.moveTo(p, 0);
+    aCtx.lineTo(p, 512);
+    aCtx.stroke();
+    aCtx.beginPath();
+    aCtx.moveTo(0, p);
+    aCtx.lineTo(512, p);
+    aCtx.stroke();
+
+    bCtx.beginPath();
+    bCtx.moveTo(p, 0);
+    bCtx.lineTo(p, 512);
+    bCtx.stroke();
+    bCtx.beginPath();
+    bCtx.moveTo(0, p);
+    bCtx.lineTo(512, p);
+    bCtx.stroke();
+  }
+
+  // Corner rivets
+  for (let r = 0; r < grid; r++) {
+    for (let c = 0; c < grid; c++) {
+      const x0 = c * step + 10;
+      const y0 = r * step + 10;
+      const x1 = (c + 1) * step - 10;
+      const y1 = (r + 1) * step - 10;
+      for (const [rx, ry] of [
+        [x0, y0],
+        [x1, y0],
+        [x0, y1],
+        [x1, y1],
+      ]) {
+        aCtx.fillStyle = '#8B948F';
+        aCtx.beginPath();
+        aCtx.arc(rx, ry, 2.5, 0, Math.PI * 2);
+        aCtx.fill();
+
+        bCtx.fillStyle = '#C8C8C8';
+        bCtx.beginPath();
+        bCtx.arc(rx, ry, 2.5, 0, Math.PI * 2);
+        bCtx.fill();
+      }
+    }
+  }
+
+  const map = new THREE.CanvasTexture(albedoCanvas);
+  map.colorSpace = THREE.SRGBColorSpace;
+  map.anisotropy = 4;
+
+  const bumpMap = new THREE.CanvasTexture(bumpCanvas);
+  bumpMap.anisotropy = 4;
+
+  return { map, bumpMap };
+}
+
+export function createHelixGeometry(
+  radius: number,
+  height: number,
+  turns = 4
+) {
+  const pts: THREE.Vector3[] = [];
+  const steps = turns * 16;
+  for (let i = 0; i <= steps; i++) {
+    const t = i / steps;
+    const angle = t * turns * Math.PI * 2;
+    pts.push(
+      new THREE.Vector3(
+        Math.cos(angle) * radius,
+        t * height,
+        Math.sin(angle) * radius
+      )
+    );
+  }
+  const curve = new THREE.CatmullRomCurve3(pts);
+  return new THREE.TubeGeometry(curve, steps, 0.008, 6, false);
+}

@@ -4,7 +4,8 @@ import { useFrame } from '@react-three/fiber';
 import { useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import {
-  createBrushedMetalTexture,
+  createAerospacePanelTexture,
+  createHelixGeometry,
   createMliFoilTexture,
   createParabolicDishGeometry,
   createSolarPanelTextures,
@@ -21,7 +22,7 @@ interface NodeVisualProps {
 }
 
 /* --------------------------------------------------------------------------
-   1. GEO & LEO Spacecraft (PBR Solar Wings, Gold MLI, Lathe Dishes, Hinges)
+   1. GEO & LEO Spacecraft (Machined Panels, Gold MLI, Helix, Tripod Dishes)
    -------------------------------------------------------------------------- */
 export function SatelliteModel({
   position,
@@ -36,15 +37,17 @@ export function SatelliteModel({
   const groupRef = useRef<THREE.Group>(null);
   const isGeo = variant === 'geo';
 
-  const { solarTex, mliBump, aluBump, dishGeo, secondaryDishGeo } = useMemo(() => {
-    return {
-      solarTex: createSolarPanelTextures(),
-      mliBump: createMliFoilTexture(),
-      aluBump: createBrushedMetalTexture(),
-      dishGeo: createParabolicDishGeometry(isGeo ? 0.28 : 0.2, isGeo ? 0.1 : 0.075),
-      secondaryDishGeo: createParabolicDishGeometry(0.18, 0.065),
-    };
-  }, [isGeo]);
+  const { solarTex, mliBump, panelTex, dishGeo, secondaryDishGeo, helixGeo } =
+    useMemo(() => {
+      return {
+        solarTex: createSolarPanelTextures(),
+        mliBump: createMliFoilTexture(),
+        panelTex: createAerospacePanelTexture(),
+        dishGeo: createParabolicDishGeometry(isGeo ? 0.3 : 0.21, isGeo ? 0.11 : 0.08),
+        secondaryDishGeo: createParabolicDishGeometry(0.18, 0.07),
+        helixGeo: createHelixGeometry(0.032, 0.22, 5),
+      };
+    }, [isGeo]);
 
   useFrame(({ clock }) => {
     if (paused || !groupRef.current) return;
@@ -54,8 +57,8 @@ export function SatelliteModel({
   });
 
   const op = dimmed ? 0.38 : 1;
-  const wingLen = isGeo ? 1.65 : 1.25;
-  const wingW = isGeo ? 0.58 : 0.44;
+  const wingLen = isGeo ? 1.7 : 1.3;
+  const wingW = isGeo ? 0.6 : 0.45;
 
   return (
     <group
@@ -72,84 +75,105 @@ export function SatelliteModel({
         onClick();
       }}
     >
-      {/* Brushed Aluminium Main Spacecraft Bus */}
+      {/* Machined Aluminium Spacecraft Bus */}
       <mesh castShadow>
         {isGeo ? (
-          <boxGeometry args={[0.56, 0.66, 0.52]} />
+          <boxGeometry args={[0.58, 0.68, 0.54]} />
         ) : (
-          <cylinderGeometry args={[0.25, 0.29, 0.52, 8]} />
+          <cylinderGeometry args={[0.26, 0.3, 0.54, 8]} />
         )}
         <meshStandardMaterial
-          color={highlighted ? '#F3EFE4' : '#D2D7D3'}
-          metalness={0.86}
-          roughness={0.26}
-          bumpMap={aluBump}
-          bumpScale={0.008}
+          map={panelTex.map}
+          bumpMap={panelTex.bumpMap}
+          bumpScale={0.012}
+          color={highlighted ? '#F3EFE4' : '#DCE2DE'}
+          metalness={0.82}
+          roughness={0.28}
           transparent
           opacity={op}
         />
       </mesh>
 
-      {/* Gold MLI Crinkled Thermal Foil Blanket */}
-      <mesh position={[0, -0.06, 0]}>
+      {/* Gold MLI Crinkled Kapton Thermal Blanket */}
+      <mesh position={[0, -0.07, 0]}>
         {isGeo ? (
-          <boxGeometry args={[0.58, 0.32, 0.54]} />
+          <boxGeometry args={[0.6, 0.32, 0.56]} />
         ) : (
-          <cylinderGeometry args={[0.27, 0.28, 0.24, 8]} />
+          <cylinderGeometry args={[0.28, 0.29, 0.24, 8]} />
         )}
         <meshStandardMaterial
           color="#D9A13B"
           metalness={0.92}
-          roughness={0.28}
+          roughness={0.26}
           bumpMap={mliBump}
-          bumpScale={0.025}
+          bumpScale={0.028}
           transparent
           opacity={op}
         />
       </mesh>
 
-      {/* White Thermal Radiator Panels (Front & Back) */}
-      <mesh position={[0, 0.16, 0.27]}>
-        <boxGeometry args={[0.38, 0.22, 0.02]} />
-        <meshStandardMaterial color="#EFECE3" metalness={0.18} roughness={0.35} transparent opacity={op} />
+      {/* Louvered Thermal Radiator Panels */}
+      <mesh position={[0, 0.17, 0.28]}>
+        <boxGeometry args={[0.4, 0.22, 0.024]} />
+        <meshStandardMaterial color="#EFECE3" metalness={0.2} roughness={0.32} transparent opacity={op} />
       </mesh>
 
-      {/* Nadir Payload Deck + Parabolic Reflector Dishes */}
-      <group position={[0, -0.35, 0]}>
+      {/* Reaction Control Thruster Quads on Bus Corners */}
+      {[-0.28, 0.28].map((xOff) => (
+        <group key={xOff} position={[xOff, 0.26, 0.22]}>
+          <mesh rotation={[Math.PI / 2, 0, 0]}>
+            <coneGeometry args={[0.025, 0.055, 8]} />
+            <meshStandardMaterial color="#7C8580" metalness={0.88} roughness={0.22} />
+          </mesh>
+        </group>
+      ))}
+
+      {/* Nadir Payload Deck + Parabolic Reflector Dishes with Tripod Struts */}
+      <group position={[0, -0.36, 0]}>
         <mesh>
-          <cylinderGeometry args={[0.14, 0.18, 0.08, 16]} />
+          <cylinderGeometry args={[0.15, 0.19, 0.08, 16]} />
           <meshStandardMaterial color="#8B948F" metalness={0.85} roughness={0.28} />
         </mesh>
 
-        {/* Primary Parabolic Dish (LatheGeometry) */}
+        {/* Primary Parabolic Dish */}
         <group
-          position={[isGeo ? -0.18 : 0, -0.14, 0.1]}
+          position={[isGeo ? -0.19 : 0, -0.15, 0.1]}
           rotation={[Math.PI * 0.72, 0, isGeo ? 0.22 : 0]}
         >
           <mesh geometry={dishGeo}>
             <meshStandardMaterial
               color="#ECE9DF"
-              metalness={0.62}
+              metalness={0.65}
               roughness={0.24}
               side={THREE.DoubleSide}
               transparent
               opacity={op}
             />
           </mesh>
-          {/* Tripod Feed Horn */}
-          <mesh position={[0, 0.16, 0]}>
-            <cylinderGeometry args={[0.02, 0.032, 0.2, 8]} />
+          {/* Tripod Feed-Horn Struts */}
+          {[0, 2.1, 4.2].map((ang, i) => (
+            <mesh
+              key={i}
+              position={[Math.cos(ang) * 0.11, 0.12, Math.sin(ang) * 0.11]}
+              rotation={[Math.sin(ang) * 0.52, 0, -Math.cos(ang) * 0.52]}
+            >
+              <cylinderGeometry args={[0.006, 0.006, 0.24, 6]} />
+              <meshStandardMaterial color="#A8B2AC" metalness={0.85} roughness={0.25} />
+            </mesh>
+          ))}
+          <mesh position={[0, 0.2, 0]}>
+            <cylinderGeometry args={[0.022, 0.034, 0.08, 10]} />
             <meshStandardMaterial color="#D9A13B" metalness={0.88} roughness={0.24} />
           </mesh>
         </group>
 
         {/* Secondary Ka-Band Reflector for GEO */}
         {isGeo && (
-          <group position={[0.24, -0.1, 0.08]} rotation={[Math.PI * 0.78, 0, -0.25]}>
+          <group position={[0.25, -0.11, 0.08]} rotation={[Math.PI * 0.78, 0, -0.25]}>
             <mesh geometry={secondaryDishGeo}>
               <meshStandardMaterial
                 color="#ECE9DF"
-                metalness={0.62}
+                metalness={0.65}
                 roughness={0.24}
                 side={THREE.DoubleSide}
                 transparent
@@ -160,60 +184,61 @@ export function SatelliteModel({
         )}
       </group>
 
-      {/* Zenith Star Tracker & S-Band Antenna */}
-      <mesh position={[0.14, 0.38, 0.12]} rotation={[0.35, 0, -0.2]}>
-        <cylinderGeometry args={[0.042, 0.056, 0.14, 12]} />
-        <meshStandardMaterial color="#2C3532" metalness={0.7} roughness={0.3} />
+      {/* Zenith Star Tracker + True Helical S-Band Antenna */}
+      <mesh position={[0.15, 0.39, 0.12]} rotation={[0.35, 0, -0.2]}>
+        <cylinderGeometry args={[0.044, 0.058, 0.14, 12]} />
+        <meshStandardMaterial color="#2C3532" metalness={0.75} roughness={0.28} />
       </mesh>
-      <mesh position={[-0.14, 0.41, 0]}>
-        <cylinderGeometry args={[0.014, 0.014, 0.22, 8]} />
-        <meshStandardMaterial color="#D8DFE2" metalness={0.88} roughness={0.2} />
-      </mesh>
-      <mesh position={[-0.14, 0.53, 0]}>
-        <sphereGeometry args={[0.03, 10, 10]} />
-        <meshBasicMaterial color={highlighted ? '#E5A952' : '#B7DF8A'} />
-      </mesh>
+      <group position={[-0.15, 0.34, 0]}>
+        <mesh geometry={helixGeo}>
+          <meshStandardMaterial color="#D9A13B" metalness={0.88} roughness={0.22} />
+        </mesh>
+        <mesh position={[0, 0.24, 0]}>
+          <sphereGeometry args={[0.028, 10, 10]} />
+          <meshBasicMaterial color={highlighted ? '#E5A952' : '#B7DF8A'} />
+        </mesh>
+      </group>
 
-      {/* Dual Articulated Solar Array Wings — Tilted toward camera/sun so PV cells are clearly visible */}
+      {/* Dual Articulated Solar Array Wings */}
       {([-1, 1] as const).map((side) => (
         <group
           key={side}
-          position={[side * (wingLen / 2 + 0.36), 0.02, 0]}
+          position={[side * (wingLen / 2 + 0.38), 0.02, 0]}
           rotation={[0.58, 0, 0]}
         >
-          {/* Deployment Yoke & Hinge */}
+          {/* Deployment Yoke Truss */}
           <mesh position={[-side * (wingLen / 2 + 0.11), 0, 0]} rotation={[0, 0, Math.PI / 2]}>
-            <cylinderGeometry args={[0.026, 0.026, 0.24, 8]} />
+            <cylinderGeometry args={[0.026, 0.026, 0.26, 8]} />
             <meshStandardMaterial color="#C8D0CC" metalness={0.88} roughness={0.22} />
           </mesh>
           <mesh position={[-side * (wingLen / 2 + 0.01), 0, 0]}>
-            <boxGeometry args={[0.05, 0.06, wingW * 0.52]} />
+            <boxGeometry args={[0.05, 0.06, wingW * 0.56]} />
             <meshStandardMaterial color="#9BA6A0" metalness={0.82} roughness={0.28} />
           </mesh>
 
-          {/* Backing Frame */}
+          {/* Backing Frame + Stiffener Ribs */}
           <mesh castShadow>
-            <boxGeometry args={[wingLen, 0.022, wingW]} />
+            <boxGeometry args={[wingLen, 0.024, wingW]} />
             <meshStandardMaterial
               color="#BFC8C2"
-              metalness={0.82}
-              roughness={0.25}
+              metalness={0.84}
+              roughness={0.24}
               transparent
               opacity={op}
             />
           </mesh>
 
           {/* Photovoltaic Silicon Glass Top Surface */}
-          <mesh position={[0, 0.014, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+          <mesh position={[0, 0.015, 0]} rotation={[-Math.PI / 2, 0, 0]}>
             <planeGeometry args={[wingLen - 0.06, wingW - 0.05]} />
             <meshPhysicalMaterial
               map={solarTex.map}
               bumpMap={solarTex.bumpMap}
-              bumpScale={0.012}
-              metalness={0.45}
-              roughness={0.14}
-              clearcoat={0.9}
-              clearcoatRoughness={0.1}
+              bumpScale={0.014}
+              metalness={0.48}
+              roughness={0.12}
+              clearcoat={0.95}
+              clearcoatRoughness={0.08}
               emissive={highlighted ? '#244A34' : '#081524'}
               emissiveIntensity={highlighted ? 0.35 : 0.12}
               transparent
@@ -227,7 +252,7 @@ export function SatelliteModel({
 }
 
 /* --------------------------------------------------------------------------
-   2. HAPS — Stratospheric Solar Aircraft
+   2. HAPS — Stratospheric Solar Aircraft (Wing Ribs, Winglets, 3-Blade Props)
    -------------------------------------------------------------------------- */
 export function HapsModel({
   position,
@@ -239,8 +264,8 @@ export function HapsModel({
 }: NodeVisualProps) {
   const groupRef = useRef<THREE.Group>(null);
   const coneRef = useRef<THREE.Mesh>(null);
-  const prop1Ref = useRef<THREE.Mesh>(null);
-  const prop2Ref = useRef<THREE.Mesh>(null);
+  const prop1Ref = useRef<THREE.Group>(null);
+  const prop2Ref = useRef<THREE.Group>(null);
 
   const solarTex = useMemo(() => createSolarPanelTextures(), []);
 
@@ -274,60 +299,83 @@ export function HapsModel({
         onClick();
       }}
     >
-      {/* Composite Fuselage */}
+      {/* Aerodynamic Composite Fuselage + Pitot Tube */}
       <mesh rotation={[0, 0, Math.PI / 2]} castShadow>
-        <capsuleGeometry args={[0.07, 0.78, 8, 16]} />
-        <meshStandardMaterial color="#EFECE3" metalness={0.35} roughness={0.3} transparent opacity={op} />
+        <capsuleGeometry args={[0.072, 0.82, 8, 16]} />
+        <meshStandardMaterial color="#EFECE3" metalness={0.35} roughness={0.28} transparent opacity={op} />
       </mesh>
-      {/* Ventral Ka-band Radome */}
-      <mesh position={[0.05, -0.068, 0]}>
-        <sphereGeometry args={[0.082, 16, 10, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2]} />
-        <meshStandardMaterial color="#D9A13B" metalness={0.7} roughness={0.28} />
-      </mesh>
-      {/* Tail Boom & V-Tail */}
-      <mesh position={[-0.55, 0.02, 0]} rotation={[0, 0, Math.PI / 2]}>
-        <cylinderGeometry args={[0.02, 0.03, 0.55, 8]} />
-        <meshStandardMaterial color="#B8C2BA" metalness={0.78} roughness={0.28} />
-      </mesh>
-      <mesh position={[-0.78, 0.12, 0.1]} rotation={[0.45, 0, -0.2]}>
-        <boxGeometry args={[0.16, 0.22, 0.018]} />
-        <meshStandardMaterial color="#EAE6DA" metalness={0.4} roughness={0.35} />
-      </mesh>
-      <mesh position={[-0.78, 0.12, -0.1]} rotation={[-0.45, 0, -0.2]}>
-        <boxGeometry args={[0.16, 0.22, 0.018]} />
-        <meshStandardMaterial color="#EAE6DA" metalness={0.4} roughness={0.35} />
+      <mesh position={[0.52, 0, 0]} rotation={[0, 0, Math.PI / 2]}>
+        <cylinderGeometry args={[0.005, 0.01, 0.18, 6]} />
+        <meshStandardMaterial color="#C8D0CC" metalness={0.85} roughness={0.25} />
       </mesh>
 
-      {/* High-Aspect Wing + Photovoltaic Top Skin */}
+      {/* Ventral Radome + Metallic Collar */}
+      <mesh position={[0.05, -0.068, 0]}>
+        <sphereGeometry args={[0.085, 16, 10, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2]} />
+        <meshStandardMaterial color="#D9A13B" metalness={0.72} roughness={0.26} />
+      </mesh>
+
+      {/* Tail Boom & V-Tail */}
+      <mesh position={[-0.56, 0.02, 0]} rotation={[0, 0, Math.PI / 2]}>
+        <cylinderGeometry args={[0.02, 0.032, 0.58, 8]} />
+        <meshStandardMaterial color="#B8C2BA" metalness={0.78} roughness={0.28} />
+      </mesh>
+      {[-1, 1].map((s) => (
+        <mesh
+          key={s}
+          position={[-0.8, 0.12, s * 0.1]}
+          rotation={[s * 0.45, 0, -0.2]}
+        >
+          <boxGeometry args={[0.17, 0.24, 0.018]} />
+          <meshStandardMaterial color="#EAE6DA" metalness={0.4} roughness={0.34} />
+        </mesh>
+      ))}
+
+      {/* High-Aspect Wing + Winglets + Structural Ribs */}
       <mesh position={[0.04, 0.055, 0]} castShadow>
-        <boxGeometry args={[0.38, 0.022, 2.65]} />
+        <boxGeometry args={[0.38, 0.024, 2.75]} />
         <meshStandardMaterial color="#D6D3C8" metalness={0.5} roughness={0.3} transparent opacity={op} />
       </mesh>
-      <mesh position={[0.04, 0.068, 0]} rotation={[-Math.PI / 2, 0, 0]}>
-        <planeGeometry args={[0.32, 2.55]} />
+      <mesh position={[0.04, 0.069, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+        <planeGeometry args={[0.32, 2.62]} />
         <meshPhysicalMaterial
           map={solarTex.map}
           bumpMap={solarTex.bumpMap}
           bumpScale={0.01}
-          metalness={0.45}
-          roughness={0.16}
-          clearcoat={0.8}
+          metalness={0.48}
+          roughness={0.14}
+          clearcoat={0.85}
           transparent
           opacity={op}
         />
       </mesh>
+      {/* Wingtip Winglets */}
+      {[-1, 1].map((s) => (
+        <mesh
+          key={s}
+          position={[0.02, 0.11, s * 1.38]}
+          rotation={[s * 0.25, 0, 0]}
+        >
+          <boxGeometry args={[0.24, 0.12, 0.018]} />
+          <meshStandardMaterial color="#EFECE3" metalness={0.4} roughness={0.32} />
+        </mesh>
+      ))}
 
-      {/* Twin Motor Nacelles & Propellers */}
-      {[-0.65, 0.65].map((zOff, idx) => (
-        <group key={zOff} position={[0.22, 0.04, zOff]}>
+      {/* Twin Motor Nacelles & 3-Blade Propellers */}
+      {[-0.66, 0.66].map((zOff, idx) => (
+        <group key={zOff} position={[0.23, 0.04, zOff]}>
           <mesh rotation={[0, 0, Math.PI / 2]}>
-            <cylinderGeometry args={[0.028, 0.034, 0.18, 10]} />
+            <cylinderGeometry args={[0.028, 0.035, 0.2, 10]} />
             <meshStandardMaterial color="#C8D0CC" metalness={0.82} roughness={0.26} />
           </mesh>
-          <mesh ref={idx === 0 ? prop1Ref : prop2Ref} position={[0.1, 0, 0]}>
-            <boxGeometry args={[0.012, 0.24, 0.024]} />
-            <meshStandardMaterial color="#F3EFE4" metalness={0.5} roughness={0.3} />
-          </mesh>
+          <group ref={idx === 0 ? prop1Ref : prop2Ref} position={[0.11, 0, 0]}>
+            {[0, 2.09, 4.18].map((a, bi) => (
+              <mesh key={bi} rotation={[a, 0, 0]} position={[0, Math.cos(a) * 0.06, Math.sin(a) * 0.06]}>
+                <boxGeometry args={[0.01, 0.12, 0.022]} />
+                <meshStandardMaterial color="#F3EFE4" metalness={0.45} roughness={0.3} />
+              </mesh>
+            ))}
+          </group>
         </group>
       ))}
 
@@ -347,7 +395,7 @@ export function HapsModel({
 }
 
 /* --------------------------------------------------------------------------
-   3. UAV Quad-Rotor Relay
+   3. UAV Quad-Rotor Relay (GPS Mast, Coated Gimbal Lens, Pitched Props)
    -------------------------------------------------------------------------- */
 export function UavModel({
   position,
@@ -399,8 +447,8 @@ export function UavModel({
         <boxGeometry args={[0.25, 0.068, 0.18]} />
         <meshStandardMaterial
           color={highlighted ? '#E5A952' : '#D9D6CA'}
-          metalness={0.55}
-          roughness={0.32}
+          metalness={0.58}
+          roughness={0.3}
           transparent
           opacity={op}
         />
@@ -409,9 +457,15 @@ export function UavModel({
         <boxGeometry args={[0.14, 0.045, 0.12]} />
         <meshStandardMaterial color="#273230" metalness={0.5} roughness={0.4} />
       </mesh>
-      <mesh position={[0.04, -0.065, 0.04]}>
-        <sphereGeometry args={[0.045, 12, 12]} />
-        <meshStandardMaterial color="#18201E" metalness={0.8} roughness={0.2} />
+      {/* GPS Puck Mast */}
+      <mesh position={[0, 0.11, -0.02]}>
+        <cylinderGeometry args={[0.032, 0.032, 0.02, 12]} />
+        <meshStandardMaterial color="#EAE6DA" roughness={0.35} />
+      </mesh>
+      {/* Coated Gimbal Sensor */}
+      <mesh position={[0.04, -0.068, 0.04]}>
+        <sphereGeometry args={[0.046, 14, 14]} />
+        <meshPhysicalMaterial color="#122228" metalness={0.7} roughness={0.1} clearcoat={1} />
       </mesh>
       {[-0.1, 0.1].map((zOff) => (
         <mesh key={zOff} position={[0, -0.09, zOff]} rotation={[0, 0, Math.PI / 2]}>
@@ -442,7 +496,7 @@ export function UavModel({
             }}
             position={[0, 0.025, 0]}
           >
-            <boxGeometry args={[0.24, 0.006, 0.024]} />
+            <boxGeometry args={[0.25, 0.006, 0.024]} />
             <meshStandardMaterial color="#EFECE3" metalness={0.4} roughness={0.3} />
           </mesh>
         </group>
@@ -452,7 +506,7 @@ export function UavModel({
 }
 
 /* --------------------------------------------------------------------------
-   4. RIS — Engineered Reconfigurable Intelligent Surface
+   4. RIS — Engineered Reconfigurable Intelligent Surface (64 Patches + RF Feed)
    -------------------------------------------------------------------------- */
 export function RisPanelModel({
   position,
@@ -466,6 +520,15 @@ export function RisPanelModel({
   const wave1Ref = useRef<THREE.Mesh>(null);
   const wave2Ref = useRef<THREE.Mesh>(null);
   const count = 64;
+
+  const coaxGeo = useMemo(() => {
+    const curve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(0, -0.35, -0.14),
+      new THREE.Vector3(0.18, -0.22, -0.12),
+      new THREE.Vector3(0.15, -0.05, -0.04),
+    ]);
+    return new THREE.TubeGeometry(curve, 16, 0.012, 6, false);
+  }, []);
 
   useEffect(() => {
     if (!instancedRef.current) return;
@@ -517,16 +580,26 @@ export function RisPanelModel({
       }}
     >
       <mesh position={[0, -0.95, 0]}>
-        <boxGeometry args={[0.48, 0.14, 0.48]} />
+        <boxGeometry args={[0.5, 0.14, 0.5]} />
         <meshStandardMaterial color="#8A8E88" roughness={0.85} />
       </mesh>
       <mesh position={[0, -0.62, -0.08]}>
         <cylinderGeometry args={[0.055, 0.08, 0.68, 12]} />
         <meshStandardMaterial color="#B8C2BA" metalness={0.82} roughness={0.28} />
       </mesh>
-      <mesh position={[0, -0.35, -0.1]}>
-        <boxGeometry args={[0.34, 0.24, 0.12]} />
+      {/* Rear Support Struts */}
+      {[-0.25, 0.25].map((xOff) => (
+        <mesh key={xOff} position={[xOff, -0.25, -0.14]} rotation={[0.45, 0, 0]}>
+          <cylinderGeometry args={[0.015, 0.015, 0.55, 8]} />
+          <meshStandardMaterial color="#9BA6A0" metalness={0.82} roughness={0.28} />
+        </mesh>
+      ))}
+      <mesh position={[0, -0.35, -0.12]}>
+        <boxGeometry args={[0.36, 0.24, 0.12]} />
         <meshStandardMaterial color="#C8CEC9" metalness={0.62} roughness={0.35} />
+      </mesh>
+      <mesh geometry={coaxGeo}>
+        <meshStandardMaterial color="#D9A13B" metalness={0.8} roughness={0.3} />
       </mesh>
       <mesh castShadow>
         <boxGeometry args={[1.28, 1.08, 0.055]} />
@@ -559,7 +632,7 @@ export function RisPanelModel({
 }
 
 /* --------------------------------------------------------------------------
-   5. Unified Coastal Terrain + Truss Tower + Lathe Ground Dish (NO floating slab!)
+   5. Vertex-Colored Coastal Terrain + X-Braced Truss Tower + Lathe Ground Dish
    -------------------------------------------------------------------------- */
 export function TerrestrialWorld({
   paused,
@@ -581,27 +654,57 @@ export function TerrestrialWorld({
   const wave1Ref = useRef<THREE.Mesh>(null);
   const wave2Ref = useRef<THREE.Mesh>(null);
   const vehicleRef = useRef<THREE.Group>(null);
+  const dashRef = useRef<THREE.InstancedMesh>(null);
 
   const dishGeo = useMemo(() => createParabolicDishGeometry(0.32, 0.12), []);
 
-  // Continuous coastal peninsula sloping smoothly below sea level into the horizon
+  // Vertex-colored coastal peninsula (highland grass -> scrub -> rocky shore -> sand)
   const coastalGeo = useMemo(() => {
-    const geo = new THREE.PlaneGeometry(24, 14, 72, 36);
+    const geo = new THREE.PlaneGeometry(24, 14, 80, 40);
     geo.rotateX(-Math.PI / 2);
     const pos = geo.attributes.position;
+    const colors = new Float32Array(pos.count * 3);
+    const cGrass = new THREE.Color('#27513D');
+    const cScrub = new THREE.Color('#3C5D49');
+    const cRock = new THREE.Color('#5A574B');
+    const cSand = new THREE.Color('#1B3734');
+    const tmp = new THREE.Color();
+
     for (let i = 0; i < pos.count; i++) {
       const x = pos.getX(i);
       const z = pos.getZ(i);
-      // Peninsula on left/center (x < 2.4, z < 1.2) sloping smoothly down into seabed
       const landMaskX = 1 / (1 + Math.exp((x - 2.3) * 1.35));
       const landMaskZ = 1 / (1 + Math.exp((z - 1.15) * 1.6));
       const mask = landMaskX * landMaskZ;
       const undulation = Math.sin(x * 0.45) * 0.14 + Math.cos(z * 0.7) * 0.1;
       const y = -2.2 + mask * (2.3 + undulation);
       pos.setY(i, y);
+
+      if (y > 0.05) {
+        tmp.copy(cGrass).lerp(cScrub, Math.min(1, Math.max(0, (y - 0.05) * 2)));
+      } else if (y > -0.35) {
+        tmp.copy(cRock);
+      } else {
+        tmp.copy(cSand);
+      }
+      colors[i * 3] = tmp.r;
+      colors[i * 3 + 1] = tmp.g;
+      colors[i * 3 + 2] = tmp.b;
     }
+    geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
     geo.computeVertexNormals();
     return geo;
+  }, []);
+
+  useEffect(() => {
+    if (!dashRef.current) return;
+    const dummy = new THREE.Object3D();
+    for (let i = 0; i < 14; i++) {
+      dummy.position.set(-5.4 + i * 0.52, 0.078, 0.55);
+      dummy.updateMatrix();
+      dashRef.current.setMatrixAt(i, dummy.matrix);
+    }
+    dashRef.current.instanceMatrix.needsUpdate = true;
   }, []);
 
   useFrame(({ clock }) => {
@@ -634,16 +737,22 @@ export function TerrestrialWorld({
 
   return (
     <group position={[0, -1.55, -0.35]}>
-      {/* Continuous Coastal Terrain — no rectangular slab edges */}
+      {/* Continuous Vertex-Colored Coastal Peninsula */}
       <mesh geometry={coastalGeo} position={[-1.5, 0.0, -0.4]} receiveShadow>
-        <meshStandardMaterial color="#234B3A" roughness={0.88} metalness={0.06} />
+        <meshStandardMaterial vertexColors roughness={0.88} metalness={0.05} />
       </mesh>
 
-      {/* Road Strip */}
+      {/* Road + Instanced Dashed Lane Markings */}
       <mesh position={[-2.1, 0.06, 0.55]}>
-        <boxGeometry args={[7.4, 0.03, 0.34]} />
-        <meshStandardMaterial color="#38423F" roughness={0.8} />
+        <boxGeometry args={[7.4, 0.03, 0.36]} />
+        <meshStandardMaterial color="#343D3A" roughness={0.82} />
       </mesh>
+      <instancedMesh ref={dashRef} args={[undefined, undefined, 14]}>
+        <boxGeometry args={[0.24, 0.006, 0.03]} />
+        <meshStandardMaterial color="#DFDBD0" roughness={0.6} />
+      </instancedMesh>
+
+      {/* Moving Connected Vehicle */}
       <mesh ref={vehicleRef} position={[-3.5, 0.13, 0.55]}>
         <boxGeometry args={[0.3, 0.1, 0.16]} />
         <meshStandardMaterial color="#F3EFE4" metalness={0.35} roughness={0.3} />
@@ -651,6 +760,24 @@ export function TerrestrialWorld({
           <boxGeometry args={[0.16, 0.06, 0.14]} />
           <meshStandardMaterial color="#D9A13B" metalness={0.4} roughness={0.35} />
         </mesh>
+      </mesh>
+
+      {/* Utility Poles & Electrical Cabinet */}
+      {[-3.4, -1.2].map((px) => (
+        <group key={px} position={[px, 0.24, 0.26]}>
+          <mesh>
+            <cylinderGeometry args={[0.015, 0.018, 0.42, 6]} />
+            <meshStandardMaterial color="#8A928E" metalness={0.7} roughness={0.35} />
+          </mesh>
+          <mesh position={[0, 0.18, 0]}>
+            <boxGeometry args={[0.12, 0.015, 0.02]} />
+            <meshStandardMaterial color="#8A928E" metalness={0.7} roughness={0.35} />
+          </mesh>
+        </group>
+      ))}
+      <mesh position={[-0.65, 0.18, 0.26]}>
+        <boxGeometry args={[0.18, 0.22, 0.14]} />
+        <meshStandardMaterial color="#B5BCB7" metalness={0.55} roughness={0.4} />
       </mesh>
 
       {/* Trees */}
@@ -670,32 +797,46 @@ export function TerrestrialWorld({
       {/* Ground Station Control Building */}
       <group position={[-4.2, 0.26, -0.35]}>
         <mesh castShadow>
-          <boxGeometry args={[0.82, 0.4, 0.58]} />
+          <boxGeometry args={[0.84, 0.42, 0.6]} />
           <meshStandardMaterial color="#D8D5CA" roughness={0.65} metalness={0.15} />
         </mesh>
-        <mesh position={[0, 0.22, 0]}>
-          <boxGeometry args={[0.88, 0.04, 0.64]} />
+        <mesh position={[0, 0.23, 0]}>
+          <boxGeometry args={[0.9, 0.04, 0.66]} />
           <meshStandardMaterial color="#46524E" roughness={0.7} />
         </mesh>
-        <mesh position={[0, 0.04, 0.295]}>
-          <boxGeometry args={[0.54, 0.12, 0.015]} />
+        <mesh position={[0, 0.05, 0.305]}>
+          <boxGeometry args={[0.56, 0.12, 0.015]} />
           <meshStandardMaterial color="#1C3D42" metalness={0.6} roughness={0.15} />
         </mesh>
-        <mesh position={[0.22, 0.29, 0]}>
+        <mesh position={[-0.26, -0.06, 0.305]}>
+          <boxGeometry args={[0.12, 0.22, 0.015]} />
+          <meshStandardMaterial color="#3A4240" roughness={0.6} />
+        </mesh>
+        <mesh position={[0.22, 0.3, 0]}>
           <boxGeometry args={[0.2, 0.1, 0.2]} />
           <meshStandardMaterial color="#9BA49E" metalness={0.6} roughness={0.4} />
         </mesh>
       </group>
 
-      {/* Campus / R&D Buildings */}
+      {/* Multi-Story R&D Campus Buildings with Window Bands */}
       {[
-        { pos: [1.15, 0.32, -0.55] as [number, number, number], h: 0.64 },
-        { pos: [1.62, 0.45, -0.75] as [number, number, number], h: 0.9 },
+        { pos: [1.15, 0.34, -0.55] as [number, number, number], h: 0.66 },
+        { pos: [1.62, 0.48, -0.75] as [number, number, number], h: 0.94 },
       ].map((b, i) => (
-        <mesh key={i} position={b.pos} castShadow>
-          <boxGeometry args={[0.38, b.h, 0.38]} />
-          <meshStandardMaterial color="#2C423B" roughness={0.5} metalness={0.35} />
-        </mesh>
+        <group key={i} position={b.pos}>
+          <mesh castShadow>
+            <boxGeometry args={[0.4, b.h, 0.4]} />
+            <meshStandardMaterial color="#2D413A" roughness={0.5} metalness={0.35} />
+          </mesh>
+          <mesh position={[0, b.h * 0.18, 0.205]}>
+            <boxGeometry args={[0.32, 0.07, 0.01]} />
+            <meshStandardMaterial color="#92B8A8" metalness={0.7} roughness={0.15} />
+          </mesh>
+          <mesh position={[0, -b.h * 0.08, 0.205]}>
+            <boxGeometry args={[0.32, 0.07, 0.01]} />
+            <meshStandardMaterial color="#92B8A8" metalness={0.7} roughness={0.15} />
+          </mesh>
+        </group>
       ))}
 
       {/* Core Lattice Truss Communication Tower (TWR-01) */}
@@ -712,7 +853,7 @@ export function TerrestrialWorld({
         }}
       >
         <mesh position={[0, 0.04, 0]}>
-          <boxGeometry args={[0.56, 0.08, 0.56]} />
+          <boxGeometry args={[0.58, 0.08, 0.58]} />
           <meshStandardMaterial color="#8E928C" roughness={0.85} />
         </mesh>
         {[
@@ -736,9 +877,24 @@ export function TerrestrialWorld({
             />
           </mesh>
         ))}
+        {/* Horizontal Cross-Bracing Rings */}
+        {[0.35, 0.65, 0.95].map((yPos, ri) => {
+          const w = 0.24 - ri * 0.04;
+          return (
+            <mesh key={ri} position={[0, yPos, 0]}>
+              <boxGeometry args={[w, 0.016, w]} />
+              <meshStandardMaterial color="#B8C0BC" metalness={0.8} roughness={0.3} wireframe />
+            </mesh>
+          );
+        })}
         <mesh position={[0, 1.04, 0]}>
           <cylinderGeometry args={[0.14, 0.14, 0.04, 12]} />
           <meshStandardMaterial color="#B8C0BC" metalness={0.8} roughness={0.3} />
+        </mesh>
+        {/* Microwave Backhaul Drum */}
+        <mesh position={[0.12, 0.88, 0]} rotation={[0, 0, Math.PI / 2]}>
+          <cylinderGeometry args={[0.07, 0.07, 0.08, 12]} />
+          <meshStandardMaterial color="#EFECE3" roughness={0.35} />
         </mesh>
         {[0, 2.1, 4.2].map((ang, i) => (
           <mesh
@@ -764,7 +920,7 @@ export function TerrestrialWorld({
         </mesh>
       </group>
 
-      {/* Optical Ground Station Dish (GS-01 — LatheGeometry) */}
+      {/* Optical Ground Station Dish (GS-01 — LatheGeometry + Tripod Struts) */}
       <group
         position={[-5.1, 0.2, 0.72]}
         onPointerOver={(e) => {
@@ -792,8 +948,18 @@ export function TerrestrialWorld({
               opacity={dimmedGs ? 0.35 : 1}
             />
           </mesh>
-          <mesh position={[0, 0.16, 0]}>
-            <cylinderGeometry args={[0.02, 0.032, 0.2, 8]} />
+          {[0, 2.1, 4.2].map((ang, i) => (
+            <mesh
+              key={i}
+              position={[Math.cos(ang) * 0.12, 0.14, Math.sin(ang) * 0.12]}
+              rotation={[Math.sin(ang) * 0.5, 0, -Math.cos(ang) * 0.5]}
+            >
+              <cylinderGeometry args={[0.006, 0.006, 0.26, 6]} />
+              <meshStandardMaterial color="#A8B2AC" metalness={0.85} roughness={0.25} />
+            </mesh>
+          ))}
+          <mesh position={[0, 0.22, 0]}>
+            <cylinderGeometry args={[0.02, 0.032, 0.08, 8]} />
             <meshStandardMaterial color="#D9A13B" metalness={0.86} roughness={0.24} />
           </mesh>
         </group>
@@ -803,7 +969,7 @@ export function TerrestrialWorld({
 }
 
 /* --------------------------------------------------------------------------
-   6. Continuous Ocean & Subsea Environment (Lathe Hulls, Curved Trunk Cable)
+   6. Continuous Ocean (Fresnel GLSL Shader) + Subsea Canyon & AUVs
    -------------------------------------------------------------------------- */
 export function UnderwaterWorld({
   paused,
@@ -834,20 +1000,31 @@ export function UnderwaterWorld({
       new THREE.Vector3(4.5, -3.58, 0.35),
       new THREE.Vector3(8.5, -3.65, 0.1),
     ]);
-    const sb = new THREE.PlaneGeometry(36, 18, 56, 24);
+    const sb = new THREE.PlaneGeometry(36, 18, 60, 28);
     sb.rotateX(-Math.PI / 2);
     const pos = sb.attributes.position;
+    const colors = new Float32Array(pos.count * 3);
+    const cRidge = new THREE.Color('#133432');
+    const cTrench = new THREE.Color('#08191A');
+    const tmp = new THREE.Color();
+
     for (let i = 0; i < pos.count; i++) {
       const x = pos.getX(i);
       const z = pos.getZ(i);
-      pos.setY(i, Math.sin(x * 0.45) * 0.16 + Math.cos(z * 0.7) * 0.12);
+      const elev = Math.sin(x * 0.45) * 0.18 + Math.cos(z * 0.7) * 0.12;
+      pos.setY(i, elev);
+      tmp.copy(cTrench).lerp(cRidge, Math.min(1, Math.max(0, (elev + 0.25) * 2)));
+      colors[i * 3] = tmp.r;
+      colors[i * 3 + 1] = tmp.g;
+      colors[i * 3 + 2] = tmp.b;
     }
+    sb.setAttribute('color', new THREE.BufferAttribute(colors, 3));
     sb.computeVertexNormals();
 
     return {
-      subHullGeo: createSubHullGeometry(0.95, 0.18),
-      auvHullGeo: createSubHullGeometry(0.72, 0.115),
-      cableGeo: new THREE.TubeGeometry(cableCurve, 40, 0.024, 8, false),
+      subHullGeo: createSubHullGeometry(0.98, 0.18),
+      auvHullGeo: createSubHullGeometry(0.74, 0.12),
+      cableGeo: new THREE.TubeGeometry(cableCurve, 44, 0.024, 8, false),
       seabedGeo: sb,
     };
   }, []);
@@ -876,9 +1053,9 @@ export function UnderwaterWorld({
 
   return (
     <group>
-      {/* Continuous Horizon Ocean Plane — blends into fog, no floating rectangle */}
+      {/* Multi-Octave Fresnel GLSL Ocean Surface */}
       <mesh position={[0, -1.86, 0]} rotation={[-Math.PI / 2, 0, 0]}>
-        <planeGeometry args={[46, 26, 64, 32]} />
+        <planeGeometry args={[46, 26, 72, 36]} />
         <shaderMaterial
           transparent
           side={THREE.DoubleSide}
@@ -887,35 +1064,47 @@ export function UnderwaterWorld({
           vertexShader={`
             uniform float uTime;
             varying float vElev;
+            varying vec2 vUv;
             void main() {
+              vUv = uv;
               vec3 pos = position;
-              float w1 = sin(pos.x * 1.3 + uTime * 1.2) * 0.045;
-              float w2 = cos(pos.y * 1.9 + uTime * 0.9) * 0.032;
-              pos.z += w1 + w2;
-              vElev = w1 + w2;
+              float w1 = sin(pos.x * 1.35 + uTime * 1.25) * 0.04;
+              float w2 = cos(pos.y * 2.1 + uTime * 0.95) * 0.03;
+              float w3 = sin((pos.x + pos.y) * 3.1 - uTime * 1.5) * 0.015;
+              pos.z += w1 + w2 + w3;
+              vElev = w1 + w2 + w3;
               gl_Position = projectionMatrix * modelViewMatrix * vec4(pos, 1.0);
             }
           `}
           fragmentShader={`
             varying float vElev;
+            varying vec2 vUv;
             void main() {
-              vec3 deep = vec3(0.05, 0.21, 0.22);
-              vec3 crest = vec3(0.22, 0.52, 0.45);
-              vec3 col = mix(deep, crest, smoothstep(-0.07, 0.07, vElev));
-              gl_FragColor = vec4(col, 0.42);
+              vec3 deep = vec3(0.04, 0.19, 0.20);
+              vec3 mid = vec3(0.11, 0.34, 0.33);
+              vec3 crest = vec3(0.32, 0.62, 0.52);
+              float t = smoothstep(-0.07, 0.07, vElev);
+              vec3 col = mix(deep, mid, t);
+              float glint = smoothstep(0.045, 0.08, vElev);
+              col = mix(col, crest, glint * 0.65);
+              gl_FragColor = vec4(col, 0.38);
             }
           `}
         />
       </mesh>
 
-      {/* Continuous Seabed Terrain */}
+      {/* Vertex-Colored Seabed Canyon */}
       <mesh geometry={seabedGeo} position={[0, -3.72, 0]}>
-        <meshStandardMaterial color="#0B2222" roughness={0.92} metalness={0.05} />
+        <meshStandardMaterial vertexColors roughness={0.92} metalness={0.05} />
       </mesh>
 
-      {/* Curved Subsea Trunk Cable */}
+      {/* Subsea Trunk Cable + ROV Junction Manifold */}
       <mesh geometry={cableGeo}>
         <meshStandardMaterial color="#D9A13B" metalness={0.65} roughness={0.35} />
+      </mesh>
+      <mesh position={[1.8, -3.54, 0.55]}>
+        <boxGeometry args={[0.26, 0.14, 0.22]} />
+        <meshStandardMaterial color="#D9A13B" metalness={0.55} roughness={0.35} />
       </mesh>
 
       {/* Surface Acoustic Gateway Ship (SHIP-01) */}
@@ -932,7 +1121,7 @@ export function UnderwaterWorld({
         }}
       >
         <mesh castShadow>
-          <boxGeometry args={[0.92, 0.16, 0.34]} />
+          <boxGeometry args={[0.94, 0.16, 0.34]} />
           <meshStandardMaterial
             color={shipHighlighted ? '#E5A952' : '#2E6254'}
             metalness={0.48}
@@ -949,7 +1138,7 @@ export function UnderwaterWorld({
         </mesh>
       </group>
 
-      {/* Subsea Sensor Hub (SUB-01 — Lathe Hydrodynamic Hull + Tripod Skid) */}
+      {/* Subsea Sensor Hub (SUB-01) */}
       <group
         position={[-0.2, -3.25, 0.3]}
         onPointerOver={(e) => {
@@ -963,7 +1152,7 @@ export function UnderwaterWorld({
         }}
       >
         <mesh position={[0, -0.24, 0]}>
-          <boxGeometry args={[0.72, 0.08, 0.48]} />
+          <boxGeometry args={[0.74, 0.08, 0.5]} />
           <meshStandardMaterial color="#42504D" roughness={0.75} metalness={0.35} />
         </mesh>
         <mesh geometry={subHullGeo}>
@@ -973,7 +1162,6 @@ export function UnderwaterWorld({
             roughness={0.26}
           />
         </mesh>
-        {/* Conning Tower & Acoustic Transducer */}
         <mesh position={[0.05, 0.18, 0]}>
           <boxGeometry args={[0.2, 0.16, 0.08]} />
           <meshStandardMaterial color="#EAE6DA" metalness={0.45} roughness={0.35} />
@@ -992,7 +1180,7 @@ export function UnderwaterWorld({
         </mesh>
       </group>
 
-      {/* Autonomous Underwater Vehicle (AUV-01 — Lathe Torpedo Hull + Dive Planes) */}
+      {/* Autonomous Underwater Vehicle (AUV-01 + Volumetric Headlamp Cone) */}
       <group
         ref={auvRef}
         position={[2.9, -3.15, 0.6]}
@@ -1009,8 +1197,8 @@ export function UnderwaterWorld({
         <mesh geometry={auvHullGeo}>
           <meshStandardMaterial
             color={auvHighlighted ? '#E5A952' : '#D9A13B'}
-            metalness={0.62}
-            roughness={0.28}
+            metalness={0.64}
+            roughness={0.26}
           />
         </mesh>
         <mesh position={[-0.28, 0, 0]}>
@@ -1021,9 +1209,14 @@ export function UnderwaterWorld({
           <boxGeometry args={[0.1, 0.02, 0.24]} />
           <meshStandardMaterial color="#273230" metalness={0.5} roughness={0.4} />
         </mesh>
-        <mesh position={[0.34, 0, 0]}>
+        <mesh position={[0.35, 0, 0]}>
           <sphereGeometry args={[0.032, 10, 10]} />
           <meshBasicMaterial color="#F3EFE4" />
+        </mesh>
+        {/* Volumetric AUV Searchlight Cone */}
+        <mesh position={[0.72, 0, 0]} rotation={[0, 0, Math.PI / 2]}>
+          <coneGeometry args={[0.22, 0.72, 18, 1, true]} />
+          <meshBasicMaterial color="#B7DF8A" transparent opacity={0.07} side={THREE.DoubleSide} depthWrite={false} />
         </mesh>
       </group>
     </group>
