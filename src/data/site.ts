@@ -150,7 +150,7 @@ export const LEADERSHIP_TEAM: ScientistProfile[] = [
     badgeVariant: 'scientist',
     specialization:
       'AI/ML, LLMs, Blockchain, Sustainable Engineering & enterprise-grade delivery.',
-    monogram: 'BB',
+    image: '/assets/images/bijit.png',
   },
 ];
 
