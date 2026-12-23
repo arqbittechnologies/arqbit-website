@@ -35,8 +35,6 @@ export const SITE_CONFIG = {
   whatsapp: '918334052718',
   rdOffice:
     'Department of CSE, NIT Arunachal Pradesh, Jote, Papum Pare – 791113, India',
-  researchRecord:
-    '1 journal article & 1 conference paper published, 5 manuscripts under review, 1 granted German patent on a hybrid quantum-enhanced detection system; teaching at QUIKSTART X Winter School, RPTU Kaiserslautern, Germany (2025).',
 } as const;
 
 export const NAV_LINKS: NavLink[] = [

@@ -250,57 +250,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section
-        className="panel panel-soft"
-        id="research-record"
-        aria-labelledby="record-heading"
-      >
-        <div className="section-top reveal">
-          <div className="section-header-copy">
-            <span className="section-pill">
-              <span className="section-pill-num">03</span> — Research Record
-            </span>
-            <h2 id="record-heading">
-              Grounded in{' '}
-              <span className="accent-purple">Peer-Reviewed Science</span>
-            </h2>
-            <p>
-              Anchored by doctoral researchers from NIT Arunachal Pradesh and
-              Jadavpur University alongside industry-experienced engineers.
-            </p>
-          </div>
-          <a
-            href="/assets/docs/arqbit-company-profile.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn btn-dark btn--compact"
-          >
-            <span>Company Profile</span>
-            <span className="btn-arrow" aria-hidden="true">
-              ↗
-            </span>
-          </a>
-        </div>
-
-        <dl className="kv-list reveal">
-          <div className="kv-item">
-            <dt className="kv-key">Company</dt>
-            <dd className="kv-val">
-              ArQbit Technologies Private Limited (Core Division: ArQbit Quantum
-              AI)
-            </dd>
-          </div>
-          <div className="kv-item">
-            <dt className="kv-key">R&amp;D Contact Office</dt>
-            <dd className="kv-val">{SITE_CONFIG.rdOffice}</dd>
-          </div>
-          <div className="kv-item">
-            <dt className="kv-key">Research Record</dt>
-            <dd className="kv-val">{SITE_CONFIG.researchRecord}</dd>
-          </div>
-        </dl>
-      </section>
-
       <LeadershipSection />
       <DocumentsSection />
     </>
