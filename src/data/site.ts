@@ -10,8 +10,7 @@ export interface ScientistProfile {
   role: string;
   badge: 'Founder' | 'Co-Founder' | 'R&D Scientist';
   badgeVariant: 'founder' | 'cofounder' | 'scientist';
-  credential: string;
-  bio: string;
+  specialization: string;
   image?: string;
   monogram?: string;
 }
@@ -109,8 +108,8 @@ export const LEADERSHIP_TEAM: ScientistProfile[] = [
     role: 'Founder & R&D Scientist',
     badge: 'Founder',
     badgeVariant: 'founder',
-    credential: 'PhD Scholar, CSE, NIT Arunachal Pradesh.',
-    bio: 'Quantum-AI research, strategic orchestration, computer vision, medical imaging & partner R&D architecture.',
+    specialization:
+      'Quantum-AI research, strategic orchestration, computer vision, medical imaging & partner R&D architecture.',
     image: '/assets/images/arun.jpeg',
   },
   {
@@ -119,8 +118,8 @@ export const LEADERSHIP_TEAM: ScientistProfile[] = [
     role: 'Co-Founder & R&D Scientist',
     badge: 'Co-Founder',
     badgeVariant: 'cofounder',
-    credential: 'PhD Scholar, Jadavpur University.',
-    bio: 'Core R&D workstreams, Cryptography, AI/ML, algorithm-to-prototype translation & supervised cohorts.',
+    specialization:
+      'Core R&D workstreams, Cryptography, AI/ML, algorithm-to-prototype translation & supervised cohorts.',
     image: '/assets/images/alenrex.jpeg',
   },
   {
@@ -129,8 +128,8 @@ export const LEADERSHIP_TEAM: ScientistProfile[] = [
     role: 'Co-Founder & R&D Scientist',
     badge: 'Co-Founder',
     badgeVariant: 'cofounder',
-    credential: 'PhD Scholar, Jadavpur University.',
-    bio: 'Multimodal AI, Large Language Models (LLMs), RAG, computer vision & sensor fusion.',
+    specialization:
+      'Multimodal AI, Large Language Models (LLMs), RAG, computer vision & sensor fusion.',
     image: '/assets/images/souvik.jpeg',
   },
   {
@@ -139,8 +138,8 @@ export const LEADERSHIP_TEAM: ScientistProfile[] = [
     role: 'R&D Scientist',
     badge: 'R&D Scientist',
     badgeVariant: 'scientist',
-    credential: 'PhD Scholar, Jadavpur University.',
-    bio: 'Computational modelling, AI/ML, Aerodynamics, Aircraft Design & Satellite Technology.',
+    specialization:
+      'Computational modelling, AI/ML, Aerodynamics, Aircraft Design & Satellite Technology.',
     image: '/assets/images/surajit.jpeg',
   },
   {
@@ -149,8 +148,8 @@ export const LEADERSHIP_TEAM: ScientistProfile[] = [
     role: 'R&D Scientist',
     badge: 'R&D Scientist',
     badgeVariant: 'scientist',
-    credential: 'PhD Scholar with industry experience including Wipro Technologies.',
-    bio: 'AI/ML, LLMs, Blockchain, Sustainable Engineering & enterprise-grade delivery.',
+    specialization:
+      'AI/ML, LLMs, Blockchain, Sustainable Engineering & enterprise-grade delivery.',
     monogram: 'BB',
   },
 ];

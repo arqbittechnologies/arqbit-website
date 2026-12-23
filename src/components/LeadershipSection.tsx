@@ -73,8 +73,8 @@ export function LeadershipSection() {
           viewport={{ once: false, amount: 0.3 }}
           transition={{ duration: 0.7, delay: 0.08, ease: EASE_OUT }}
         >
-          Anchored by{' '}
-          <span className="ed-heading-accent">Research Scientists</span>
+          Meet Our{' '}
+          <span className="ed-heading-accent">Research &amp; Leadership Team</span>
         </motion.h2>
 
         <motion.p
@@ -84,8 +84,8 @@ export function LeadershipSection() {
           viewport={{ once: false, amount: 0.3 }}
           transition={{ duration: 0.55, delay: 0.18, ease: EASE_OUT }}
         >
-          Combining doctoral researchers from NIT Arunachal Pradesh and
-          Jadavpur University with enterprise software engineering experience.
+          Multidisciplinary scientists and engineers advancing Quantum AI,
+          Post-Quantum Cryptography, Silicon Co-Design, and Autonomous Systems.
         </motion.p>
 
         <motion.div
@@ -135,7 +135,7 @@ export function LeadershipSection() {
                   <div className="ed-split-aside" aria-hidden="true">
                     <span className="ed-aside-tag">R&amp;D Lead</span>
                     <span className="ed-aside-line" />
-                    <span className="ed-aside-code">NIT-AP</span>
+                    <span className="ed-aside-code">ARQBIT</span>
                   </div>
                 </div>
               ) : variant === 'rail' ? (
@@ -165,10 +165,10 @@ export function LeadershipSection() {
               >
                 <h3 className="ed-name">{member.name}</h3>
                 <p className="ed-role">{member.role}</p>
-                <p className="ed-credential">
-                  <strong>{member.credential}</strong>
+                <p className="ed-bio">
+                  <strong className="ed-spec-label">Specialization:</strong>{' '}
+                  {member.specialization}
                 </p>
-                <p className="ed-bio">{member.bio}</p>
               </motion.div>
 
               <div className="ed-card-footer">

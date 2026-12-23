@@ -163,8 +163,8 @@ export default function HomePage() {
         <div className="visual-showcase reveal">
           <div className="visual-showcase-media">
             <img
-              src="/assets/images/quantum-ai-lab.jpg"
-              alt="ArQbit Quantum-AI Research & Hardware Co-Design"
+              src="/assets/images/quantum-computer.jpg"
+              alt="ArQbit Cryogenic Quantum Computer & Hardware Co-Design"
               loading="lazy"
               decoding="async"
             />

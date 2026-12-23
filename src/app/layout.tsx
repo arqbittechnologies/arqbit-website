@@ -3,6 +3,7 @@ import { PageTransition } from '@/components/PageTransition';
 import { ScrollEffects } from '@/components/ScrollEffects';
 import { SiteFooter } from '@/components/SiteFooter';
 import { SiteHeader } from '@/components/SiteHeader';
+import { WelcomeBanner } from '@/components/WelcomeBanner';
 import '@/styles/style.css';
 import '@/styles/animations.css';
 import '@/styles/ecosystem.css';
@@ -42,6 +43,7 @@ export default function RootLayout({
           Skip to main content
         </a>
         <SiteHeader />
+        <WelcomeBanner />
         <main id="main-content" className="page-shell panel-stack">
           <PageTransition>{children}</PageTransition>
           <SiteFooter />
