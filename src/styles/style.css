@@ -2733,27 +2733,18 @@ strong {
     border: 1px solid var(--border-light);
 }
 
-/* ---------- Interactive Branded Welcome Message ---------- */
-.welcome-backdrop {
+/* ---------- Compact Interactive Branded Welcome Pop-Up ---------- */
+.welcome-popup {
     position: fixed;
-    inset: 0;
-    z-index: 1400;
-    display: grid;
-    place-items: center;
-    padding: 1rem;
-    background: rgba(15, 17, 23, 0.56);
-    backdrop-filter: blur(8px);
-}
-
-.welcome-card {
-    width: min(860px, 100%);
-    max-height: 92vh;
-    overflow-y: auto;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    z-index: 1200;
+    width: min(370px, calc(100vw - 2rem));
     background: #FFFFFF;
-    border: 1px solid #E2E0D8;
-    border-radius: 22px;
-    padding: clamp(1.25rem, 3vw, 2rem);
-    box-shadow: 0 28px 64px rgba(15, 17, 23, 0.24);
+    border: 1px solid #DCDAD0;
+    border-radius: 18px;
+    padding: 1rem 1.1rem;
+    box-shadow: 0 20px 48px rgba(15, 17, 23, 0.18);
     color: #151519;
 }
 
@@ -2761,42 +2752,37 @@ strong {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 1rem;
-    padding-bottom: 1rem;
-    margin-bottom: 1.25rem;
+    gap: 0.75rem;
+    padding-bottom: 0.7rem;
+    margin-bottom: 0.85rem;
     border-bottom: 1px solid #EEEDE8;
 }
 
 .welcome-brand-row {
     display: inline-flex;
     align-items: center;
-    gap: 0.75rem;
-}
-
-.welcome-logo-plate {
-    display: inline-flex;
-    align-items: center;
+    gap: 0.55rem;
 }
 
 .welcome-logo-img {
-    height: 36px;
+    height: 28px;
     width: auto;
 }
 
 .welcome-mark-icon {
-    width: 30px;
-    height: 30px;
-    border-radius: 6px;
+    width: 24px;
+    height: 24px;
+    border-radius: 5px;
 }
 
 .welcome-close {
-    width: 34px;
-    height: 34px;
+    width: 28px;
+    height: 28px;
     border-radius: 999px;
     border: 1px solid #E2E0D8;
     background: #F7F7F8;
     color: #151519;
-    font-size: 1.25rem;
+    font-size: 1.1rem;
     line-height: 1;
     cursor: pointer;
     display: inline-flex;
@@ -2810,48 +2796,46 @@ strong {
     color: #FFFFFF;
 }
 
-.welcome-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr);
-    gap: 1.5rem;
-    align-items: stretch;
+.welcome-mini-body {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-bottom: 0.85rem;
 }
 
-.welcome-eyebrow {
-    display: inline-block;
-    font-size: 0.74rem;
+.welcome-mini-thumb {
+    width: 56px;
+    height: 56px;
+    border-radius: 10px;
+    object-fit: cover;
+    flex-shrink: 0;
+    border: 1px solid #E2E0D8;
+}
+
+.welcome-mini-title {
+    font-size: 1.05rem;
     font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--color-purple);
-    margin-bottom: 0.4rem;
-}
-
-.welcome-title {
-    font-size: clamp(1.5rem, 2.8vw, 2.1rem);
-    line-height: 1.12;
-    letter-spacing: -0.02em;
-    margin-bottom: 0.6rem;
+    line-height: 1.2;
     color: #151519;
 }
 
-.welcome-lead {
-    font-size: 0.92rem;
-    line-height: 1.55;
+.welcome-mini-sub {
+    font-size: 0.8rem;
+    line-height: 1.4;
     color: #5B616E;
-    margin-bottom: 1rem;
+    margin-top: 0.15rem;
 }
 
 .welcome-tracks {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.45rem;
-    margin-bottom: 1rem;
+    gap: 0.35rem;
+    margin-bottom: 0.75rem;
 }
 
 .welcome-track-btn {
-    padding: 0.38rem 0.78rem;
-    font-size: 0.78rem;
+    padding: 0.3rem 0.65rem;
+    font-size: 0.74rem;
     font-weight: 600;
     border-radius: 999px;
     border: 1px solid #DFDEE6;
@@ -2869,54 +2853,17 @@ strong {
 }
 
 .welcome-preview {
-    padding: 0.9rem 1rem;
+    padding: 0.75rem 0.85rem;
     border-radius: 12px;
     background: #FAF9F6;
     border: 1px solid #EAE8E0;
 }
 
 .welcome-preview p {
-    font-size: 0.86rem;
-    line-height: 1.5;
+    font-size: 0.81rem;
+    line-height: 1.45;
     color: #344054;
-    margin-bottom: 0.85rem;
-}
-
-.welcome-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.6rem;
-}
-
-.welcome-visual {
-    position: relative;
-    border-radius: 14px;
-    overflow: hidden;
-    background: #0B1F1B;
-    border: 1px solid #E2E0D8;
-    min-height: 220px;
-}
-
-.welcome-quantum-img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-}
-
-.welcome-visual-caption {
-    position: absolute;
-    left: 0.75rem;
-    right: 0.75rem;
-    bottom: 0.75rem;
-    padding: 0.32rem 0.65rem;
-    border-radius: 999px;
-    background: rgba(11, 29, 25, 0.82);
-    backdrop-filter: blur(6px);
-    color: #F3EFE4;
-    font-size: 0.72rem;
-    font-weight: 500;
-    text-align: center;
+    margin-bottom: 0.65rem;
 }
 
 .welcome-reopen {
