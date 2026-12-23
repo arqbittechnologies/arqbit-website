@@ -2915,15 +2915,22 @@ strong {
 }
 
 .wb-heading {
-    font-size: 1.24rem;
-    font-weight: 600;
-    line-height: 1.18;
-    letter-spacing: -0.02em;
+    font-size: 1.48rem;
+    font-weight: 700;
+    line-height: 1.14;
+    letter-spacing: -0.025em;
     color: #14161B;
 }
 
 .wb-word {
     display: inline-block;
+}
+
+.wb-word--accent {
+    color: #1D4B40;
+    background: linear-gradient(180deg, transparent 62%, rgba(154, 107, 62, 0.22) 62%);
+    padding-inline: 2px;
+    border-radius: 3px;
 }
 
 .wb-underline {

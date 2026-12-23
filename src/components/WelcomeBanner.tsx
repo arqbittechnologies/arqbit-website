@@ -12,7 +12,7 @@ interface WelcomeTrack {
 }
 
 const EASE_OUT: [number, number, number, number] = [0.22, 1, 0.36, 1];
-const HEADING_WORDS = ['Curiosity', 'meets', 'the', 'future.'];
+const HEADING_WORDS = ['Welcome', 'to', 'ArQbit'];
 
 const WELCOME_TRACKS: WelcomeTrack[] = [
   {
@@ -196,7 +196,9 @@ export function WelcomeBanner() {
                   {HEADING_WORDS.map((word, idx) => (
                     <motion.span
                       key={word}
-                      className="wb-word"
+                      className={`wb-word${
+                        word === 'ArQbit' ? ' wb-word--accent' : ''
+                      }`}
                       initial={{ opacity: 0, y: 10 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{
@@ -223,8 +225,8 @@ export function WelcomeBanner() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.42, delay: 0.52, ease: EASE_OUT }}
                 >
-                  Welcome to Arqbit Technologies. Explore the ideas, research
-                  and innovations shaping tomorrow.
+                  <strong>Curiosity meets the future.</strong> Explore the
+                  ideas, research and innovations shaping tomorrow.
                 </motion.p>
               </div>
 
